@@ -67,6 +67,20 @@ El script deja `cajas.csv` (una fila por caja, con el personaje, la confianza y 
 
 Usa los modelos de `CNN/models_gpu/newDataset/` y `PMC/models_gpu/newDataset/`, y las métricas por personaje y confusiones de test de `resultados/newDataset/GPU/` (`metricas_por_clase_test.csv` y `confusiones_test.csv`, tomadas de las salidas de cada notebook). Sus funciones viven en [scripts/newDataset/pipeline_comun/identificacion.py](scripts/newDataset/pipeline_comun/identificacion.py).
 
+**Los modelos, en cualquier equipo.** `models_gpu/` no se versiona, pero los modelos finales (los cuatro archivos de cada uno) están publicados en el [Release `modelos-v1`](https://github.com/ByFlopp/LosSimpsons_DeepLearning/releases/tag/modelos-v1) y en [Kaggle Models](https://www.kaggle.com/models/diegopyll/los-simpsons-clasificador) (instancias `cnn-g4` y `mlp-gs01`). [scripts/newDataset/preparar_prototipo.py](scripts/newDataset/preparar_prototipo.py) los deja en su carpeta. Con `--muestra`, baja además de Kaggle las originales de test que elegiría la galería con el dataset completo, sin descargar los 6,6 GB:
+
+```powershell
+.\.venv-gpu\Scripts\python.exe scripts\newDataset\preparar_prototipo.py               # modelos, desde el Release
+.\.venv-gpu\Scripts\python.exe scripts\newDataset\preparar_prototipo.py --muestra 12  # y 12 originales de test (CLI de Kaggle)
+$env:SIMPSONS_DATASET = "$HOME\Desktop\simpsons_muestra_test"                          # para que el notebook las use
+```
+
+**Evidencia de funcionamiento.** El notebook queda guardado con las salidas de su ejecución del 14-12-2026, con los modelos reales y esas 12 originales de test. La [ficha](docs/figuras/ficha_prototipo.png) muestra a Charles Montgomery Burns con un 80 % de confianza (nivel alta), y el MLP coincide. En la [galería](docs/figuras/galeria_prototipo.jpg), la CNN acierta 7 de 12 y el MLP 3; ocho son fotogramas de episodio, donde la CNN acierta el 67 % en test. Tres errores con confianza alta son confusiones ya medidas en test (Selma → Patty, Chalmers → Skinner y Louie → Fat Tony), y en los tres el personaje que nombra la CNN sí aparece en la imagen.
+
+<p align="center">
+  <img src="docs/figuras/ficha_prototipo.png" alt="Ficha del prototipo: Charles Montgomery Burns, 80 %, nivel de confianza alta" width="820">
+</p>
+
 ## Cómo funciona la comparativa
 
 Todo lo que no es el modelo se comparte: los datos, su preparación, el entrenamiento, la elección de la configuración y la evaluación. Cada corrida deja un JSON con las mismas claves en `resultados/newDataset/GPU/rendimiento_gpu_128x128.json`, así que las dos redes se comparan cifra a cifra.
@@ -254,8 +268,10 @@ También puede correr en una EC2 con S3. Solo agrega originales: las variantes s
 │   ├── Identificar_personaje.ipynb # Prototipo: una imagen -> personaje, nivel de confianza, Grad-CAM y ficha
 │   ├── imagenes_prueba/            # Imágenes propias para el prototipo (ignoradas por Git)
 │   └── salidas/                    # Fichas y diagnósticos generados (ignorados por Git)
+├── docs/figuras/                   # Figuras del EFT: ficha y galería del prototipo
 ├── scripts/newDataset/
 │   ├── pipeline_comun/             # Funciones del pipeline, comunes al MLP y a la CNN
+│   ├── preparar_prototipo.py       # Baja los modelos finales (Release) y una muestra de test (Kaggle)
 │   ├── generar_presentacion.py     # Genera la presentación de cada red desde su corrida (presentacion/)
 │   ├── renombrar_imagenes.py       # Deja cada original como <personaje>_<número> (antes de generar)
 │   ├── generar_imagenes_alteradas.py  # Prepara el dataset nuevo: alteradas, parecidas y gemelas
