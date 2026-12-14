@@ -1,6 +1,6 @@
 # Informe técnico — Identificar personajes de Los Simpson con redes neuronales: del modelo al prototipo
 
-**Examen Final Transversal (EFT)** · TLY1102 Técnicas Avanzadas de Machine Learning, sección 001D · Profesor
+**Evaluación Final Transversal (EFT)** · TLY1102 Técnicas Avanzadas de Machine Learning, sección 001D · Profesor
 Francisco Javier Jerez Salazar · 14-12-2026
 
 **Integrantes:** Diego Ignacio Peña y Lillo Luhrs · Vincent Farenden Cerón · Rodrigo Ignacio Martínez Becker · Iván
@@ -23,7 +23,7 @@ Manuel Pavón Barría
 | Límite principal | Acierta el 93 % de las imágenes de Kaggle y el 67 % de los fotogramas de episodio; confunde a personajes casi iguales (Patty y Selma, Rod y Todd) |
 | Prototipo | `notebooks/Identificar_personaje.ipynb`: una imagen → personaje, nivel de confianza, Grad-CAM, estabilidad, segunda opinión del MLP y una ficha |
 
-## 1. Problema de negocio · *Fase 1 de CRISP-DM: comprensión del negocio*
+## 1. Descripción del problema de negocio · *Fase 1 de CRISP-DM: comprensión del negocio*
 
 Un archivo audiovisual (un canal, una productora o un servicio de streaming) acumula miles de fotogramas y
 recortes de una serie. Para buscarlos, licenciarlos o medir la presencia de cada personaje hay que etiquetarlos, y
@@ -36,7 +36,12 @@ puede aceptar sola y cuándo debe mandarla a revisión, y tiene que ser justo co
 la mayoría del catálogo. No es el encargo de un cliente real, así que el valor se expresa en KPIs medibles sobre los
 datos (§3).
 
-## 2. Objetivos
+**Propósito y alcance.** El sistema asiste la catalogación: clasifica la imagen completa en uno de 64 personajes de
+la serie (etiqueta única, conjunto cerrado) y dice cuánto confiar en la respuesta. Quedan fuera las fotos de personas
+reales, los personajes que no están entre los 64 —el modelo siempre responde uno, por eso el nivel de confianza— y
+nombrar a varios personajes de una misma imagen, que se deja a `scripts/newDataset/detectar_cajas.py`.
+
+## 2. Objetivos del proyecto
 
 **General.** Desarrollar, optimizar y comparar dos redes neuronales —un MLP de base y una CNN— que identifiquen al
 personaje de una imagen entre 64, y llevar la mejor a un prototipo que entregue la predicción con un nivel de
@@ -48,7 +53,7 @@ regularización y optimizar hiperparámetros. (4) Evaluar con métricas adecuada
 ROC-AUC, calibración, sesgos y explicabilidad. (5) Elegir la arquitectura con evidencia y desplegarla en un
 prototipo funcional.
 
-## 3. KPIs
+## 3. Definición de KPIs
 
 Los umbrales se fijaron **antes de entrenar** y son los mismos para las dos redes.
 
@@ -63,10 +68,13 @@ Los umbrales se fijaron **antes de entrenar** y son los mismos para las dos rede
 Las dos redes cumplen los cinco, pero el MLP apenas: con su propio umbral de revisión solo cataloga sin ayuda el
 14,3 % del test, frente al 71,6 % de la CNN (§9.4).
 
-## 4. Fuentes de datos y variante propia · *Fase 2: comprensión de los datos*
+## 4. Descripción de las fuentes de datos y variante propia · *Fase 2: comprensión de los datos*
 
-La fuente es el dataset *Los Simpson* de Kaggle (`alfaro96`), uno de los autorizados por la asignatura. El equipo lo
-amplió con fotogramas de episodio obtenidos de Frinkiac y ubicados con los guiones de Kaggle, hasta **64 personajes y
+La fuente es el dataset *Los Simpson* de Kaggle (`alfaro96`), uno de los cuatro de la pauta: 42 personajes y unas
+20.000 imágenes. **Por qué este y no los otros tres:** es el que el equipo trabaja desde la EP1, así que permite cerrar
+un ciclo completo de CRISP-DM; tiene un caso de negocio concreto, catalogar un archivo; y sus personajes, dibujados con
+el mismo trazo y una paleta compartida, ponen a prueba justo la diferencia entre combinar colores (MLP) y aprender la
+forma (CNN). El equipo lo amplió con fotogramas de episodio obtenidos de Frinkiac y ubicados con los guiones de Kaggle, hasta **64 personajes y
 56.268 imágenes originales**: 22.162 de Kaggle (retratos donde el personaje llena el encuadre) y 34.106 fotogramas de
 episodio (planos generales, a menudo con varios personajes). La versión preparada está publicada en Kaggle
 (`diegopyll/los-simpsons-dataset`, 6,6 GB). La etiqueta de cada imagen es siempre el nombre de su carpeta.
@@ -80,12 +88,15 @@ episodio (planos generales, a menudo con varios personajes). La versión prepara
 | Imágenes con mayor dificultad | Una variante alterada (giro de 10 a 20°, cambio de color y filtro de textura) por cada cuarto de las originales, y los fotogramas de episodio |
 | Clases visualmente parecidas | La familia Simpson (comparte la piel amarilla), Patty y Selma, Rod y Todd, Lenny y Carl: se auditan aparte |
 | Estrategias de preprocesamiento distintas | El MLP recibe descriptores de color y textura; la CNN, la imagen. Se probó también la entrada en escala de grises (R1) |
+| Clasificación reducida o reducción del dataset | No se aplican: un catálogo real necesita a todos los personajes, así que el dataset se amplió en vez de reducirse |
+
+**Clases seleccionadas (64):** Abraham Simpson, Agnes Skinner, Apu Nahasapeemapetilon, Barney Gumble, Bart Simpson, Capitán McCallister, Carl Carlson, Charles Montgomery Burns, Jefe Wiggum, Cletus Spuckler, Comic Book Guy, Disco Stu, Dolph Starbeam, Dr. Hibbert, Dr. Nick Riviera, Edna Krabappel, Fat Tony, Gary Chalmers, Gil, Willie, Helen Lovejoy, Herb Powell, Homero Simpson, Jasper Beardly, Jimbo Jones, Juez Snyder, Kang y Kodos, Kearney Zzyzwicz, Kent Brockman, Kirk Van Houten, Krusty, Lenny Leonard, Lionel Hutz, Lisa Simpson, Lou, Louie, Maggie Simpson, Manjula, Marge Simpson, Martin Prince, Maude Flanders, Alcalde Quimby, Milhouse Van Houten, Miss Hoover, Moe Szyslak, Mona Simpson, Ned Flanders, Nelson Muntz, Otto Mann, Patty Bouvier, Director Skinner, Profesor Frink, Rainier Wolfcastle, Ralph Wiggum, Reverendo Lovejoy, Rico Texano, Rod Flanders, Selma Bouvier, Sideshow Bob, Sideshow Mel, Snake, Todd Flanders, Troy McClure y Waylon Smithers.
 
 Respecto de la EP1 (25 personajes y la partición de Kaggle) el dataset cambió por tres razones: un catálogo real
 incluye a los secundarios, una CNN aprende sus filtros de los píxeles y necesita más ejemplos, y una partición propia
 permite auditar que la misma escena no caiga en entrenamiento y en test.
 
-## 5. Preparación y análisis exploratorio · *Fases 2 y 3: datos y preparación*
+## 5. Preparación y análisis exploratorio de los datos (EDA) · *Fases 2 y 3*
 
 | Hallazgo | Evidencia | Decisión |
 |---|---|---|
@@ -118,7 +129,7 @@ secundarios, casi solo de fotogramas de episodio, que son más difíciles: el or
 | Validación (20 %) | 11.254 | 2.876 | 14.130 |
 | Test (10 %) | 5.627 | 1.440 | 7.067 |
 
-## 6. Metodología utilizada: CRISP-DM
+## 6. Metodología utilizada (CRISP-DM)
 
 El proyecto sigue CRISP-DM: seis fases que se recorren en ciclo y a las que se vuelve cuando una fase posterior
 muestra algo que cambia una anterior. El pipeline común de las dos redes (`scripts/newDataset/pipeline_comun/`, un
@@ -134,7 +145,7 @@ propio de 64 personajes y primera CNN; de la evaluación se volvió a la prepara
 auditable. **EP3:** optimización y auditoría de las dos redes con el mismo presupuesto. **EFT:** la auditoría pasa al
 despliegue; su umbral de revisión es el nivel de confianza del prototipo.
 
-## 7. Desarrollo de los modelos · *Fase 4: modelado*
+## 7. Desarrollo de los modelos de aprendizaje automático · *Fase 4: modelado*
 
 Las dos redes comparten todo salvo el modelo: la partición, los pesos por clase y un bucle de entrenamiento propio en
 PyTorch con los datos en la VRAM (Keras 3 define el modelo). Se entrenan con Adam (tasa 10⁻³), batch 128, entropía
@@ -153,7 +164,7 @@ mejor época y `ReduceLROnPlateau` (×0,5 tras 4 épocas sin mejora).
 La CNN conserva la estructura espacial: cada filtro mira una vecindad de 3 × 3 y el último bloque cubre 38 × 38 px.
 Un MLP sobre los píxeles necesitaría 25,2 millones de pesos solo en su primera capa; por eso recibe descriptores.
 
-## 8. Optimización y técnicas aplicadas · *Fase 4: modelado*
+## 8. Optimización de hiperparámetros y aplicación de las técnicas seleccionadas · *Fase 4*
 
 **Regularización.** Cada técnica se midió frente al modelo base cambiando solo ese factor y con el mismo presupuesto
 (Δ = variación del F1 macro de validación, en puntos):
@@ -195,7 +206,7 @@ y la escala de grises, últimas.*
 entrenamiento y 0,736 en validación, brecha de 0,142). La parada temprana restaura la época 30; G4 baja la brecha a
 0,033.*
 
-## 9. Evaluación · *Fase 5: evaluación*
+## 9. Evaluación de resultados mediante métricas apropiadas · *Fase 5*
 
 El test se abrió **una sola vez**, con el modelo elegido en validación. Por eso la comparación entre modelo base y
 mejorado se hace en validación (§7) y la de MLP frente a CNN, en test.
@@ -327,7 +338,7 @@ completo.
 
 *Figura 12. Galería del prototipo: verde = se acepta sola, ámbar = revisión humana.*
 
-## 11. Conclusiones, limitaciones y recomendaciones
+## 11. Conclusiones, limitaciones y recomendaciones para el negocio
 
 **Conclusiones.** (1) La representación decide: con el mismo pipeline, aprender filtros de la imagen (CNN) supera en
 22 puntos a combinar descriptores elegidos a mano (MLP), y separa a los personajes que el color confunde. (2) La
@@ -357,26 +368,37 @@ personajes y fotogramas son obras protegidas.
 y un aumento más fuerte; calibración por temperatura; AdamW, que desacopla el *weight decay*; mayor resolución con
 precisión mixta (dos variantes no cupieron en 8 GB de VRAM); y un detector por personaje integrado al prototipo.
 
-## 12. Reproducibilidad y estructura de carpetas
+## 12. Reproducibilidad, criterios de autenticidad y estructura de carpetas
+
+| Criterio de autenticidad | En este proyecto | Dónde |
+|---|---|---|
+| Semilla | 42, en la partición, la inicialización de los pesos y las búsquedas | §5, notebooks |
+| Clases seleccionadas | Los 64 personajes de §4; la etiqueta es siempre la carpeta | §4, `*_final.json` |
+| Partición | 70/20/10 estratificada por personaje, antes de leer los píxeles; cada variante con su original | §5, `*_final_particion.csv` |
+| Transformaciones | RGB a 128 × 128 bilineal; escalado a [0, 1] dentro de la CNN; 370 descriptores de color estandarizados en el MLP; one-hot; pesos por clase | §5, `*_final_entrada.py` |
+| Arquitectura | CNN G4: 4 bloques Conv 3 × 3 (32-64-128-256), pooling global y densa 256. MLP GS01: densas 1024-512-256 | §7 |
+| Hiperparámetros | Adam 10⁻³, batch 128, suavizado 0,1, dropout 0,3 (CNN) y 0,2 (MLP), hasta 60 épocas, paciencia 12, tasa ×0,5 tras 4 épocas | §7, §8 |
 
 Keras 3.15.1 sobre PyTorch 2.14.0 (CUDA 13.0), Python 3.13, Windows 11 y una RTX 4060 Laptop de 8 GB, en local
-(acordado con el profesor en lugar de Colab). Semilla 42 en la partición, los pesos y las búsquedas. La corrida
-completa de la CNN tomó 16 h 28 min y la del MLP 2 h 02 min; `cudnn.benchmark` hace que una misma configuración pueda
-variar entre corridas. Cada cifra sale de las salidas guardadas de los notebooks o de su resumen JSON. El código común
-tiene 125 pruebas automáticas (`pytest scripts/newDataset/tests`).
+(acordado con el profesor). La corrida completa de la CNN tomó 16 h 28 min y la del MLP 2 h 02 min; con
+`SIMPSONS_PRUEBA=1` cada notebook corre de punta a punta en versión corta (40 imágenes por personaje y 2 épocas).
+Cada cifra sale de las salidas guardadas o del resumen JSON; el código común tiene 125 pruebas automáticas.
 
 ```text
-CNN/ y PMC/notebooks/LosSimpsons_GPU_4060M.ipynb  # entrenamiento y auditoría, con salidas (fases 1-5)
-CNN/ y PMC/resultados/newDataset/GPU/             # resumen JSON, métricas por personaje, confusiones
-CNN/ y PMC/docs/newDataset/                       # informes de la EP3 y sus figuras
-notebooks/Identificar_personaje.ipynb             # prototipo (fase 6)
-scripts/newDataset/pipeline_comun/                # funciones del pipeline, comunes a las dos redes
-scripts/newDataset/preparar_prototipo.py          # modelos desde el Release y muestra de test desde Kaggle
-docs/Informe_EFT.md y .pdf                        # este informe (scripts/exportar_informe.py)
+README.md                                          # guía de la entrega y de la ejecución
+data/      -> dataset de Kaggle en ~/Desktop/simpsons_dataset (o SIMPSONS_DATASET)
+CNN/ y PMC/notebooks/LosSimpsons_GPU_4060M.ipynb   # entrenamiento y evaluación, con salidas (fases 1-5)
+CNN/ y PMC/models_gpu/newDataset/                  # modelos finales (Release modelos-v1 o Kaggle Models)
+CNN/ y PMC/resultados/ · CNN/ y PMC/images/        # resúmenes JSON y métricas · imágenes de los notebooks
+notebooks/Identificar_personaje.ipynb              # prototipo (fase 6)
+scripts/newDataset/pipeline_comun/                 # funciones del pipeline, comunes a las dos redes
+docs/                                              # este informe, la pauta y las figuras del EFT
 ```
 
-Para reproducir: crear `.venv-gpu` con `requirements-gpu-windows.txt`, descargar el dataset de Kaggle y ejecutar los
-notebooks; para el prototipo basta `preparar_prototipo.py` y el notebook de identificación.
+Para ejecutar sin modificaciones: crear `.venv-gpu` con `requirements-gpu-windows.txt` y
+`requirements-newDataset.txt`; descargar el dataset (`kaggle datasets download diegopyll/los-simpsons-dataset -p
+~/Desktop/simpsons_dataset --unzip`, ya trae las variantes); bajar los modelos con
+`scripts/newDataset/preparar_prototipo.py`; y abrir los notebooks con el kernel de `.venv-gpu`.
 
 <div class="salto"></div>
 

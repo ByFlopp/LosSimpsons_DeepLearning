@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EFT Los Simpson: del modelo al prototipo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Defensa del Examen Final Transversal: CRISP-DM, datos, modelos, regularización, evaluación y el prototipo que identifica a 64 personajes de Los Simpson con su nivel de confianza.">
+<meta name="description" content="Defensa de la Evaluación Final Transversal: CRISP-DM, datos, modelos, regularización, evaluación y el prototipo que identifica a 64 personajes de Los Simpson con su nivel de confianza.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -578,7 +578,7 @@ body.presentando .controles { display: flex; }
 <body>
 <header class="cielo" id="portada" data-diapositiva>
   <div class="marco">
-    <p class="ojo-portada">Examen Final Transversal · TLY1102 Técnicas Avanzadas de Machine Learning · ponderación 40 %</p>
+    <p class="ojo-portada">Evaluación Final Transversal · TLY1102 Técnicas Avanzadas de Machine Learning · ponderación 40 %</p>
     <h1 class="logo">MLP frente a CNN</h1>
     <p class="sub-portada">Del dataset al prototipo: una red que identifica a 64 personajes de Los Simpson y dice cuánto confiar en su respuesta.</p>
     <ul class="equipo" aria-label="Integrantes">
@@ -647,62 +647,62 @@ body.presentando .controles { display: flex; }
   <section id="rubrica" class="hoja" aria-labelledby="t-rubrica" data-diapositiva>
     <div class="cab">
       <p class="ojo">Rúbrica y entregables</p>
-      <h2 id="t-rubrica">Seis criterios y seis entregables, cada uno con su evidencia</h2>
-      <p class="bajada">El EFT evalúa el proyecto completo y una defensa individual de 10 minutos con preguntas cruzadas. Cada tarjeta lleva a la hoja que lo muestra.</p>
+      <h2 id="t-rubrica">Los seis criterios de la rúbrica y los entregables de la pauta, cada uno con su evidencia</h2>
+      <p class="bajada">Cada tarjeta resume lo que el criterio pide para «Muy buen desempeño» y lleva a la hoja que lo muestra. La presentación es de 10 minutos y la evaluación, individual, con preguntas cruzadas.</p>
     </div>
     <div class="requisitos">
       <a class="req con-peso" href="#negocio">
         <span class="req-il"><span>Criterio 1</span><span aria-hidden="true">→</span></span>
         <span class="req-peso">15 %</span>
-        <h3>Planteamiento del problema</h3>
-        <p class="req-pide">Problema de negocio, objetivos y KPIs, con una metodología declarada.</p>
-        <p class="req-hecho"><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span><span class="solo-lector">Cumplido: </span>Catálogo asistido de un archivo audiovisual, cinco KPIs fijados antes de entrenar y CRISP-DM.</span></p>
+        <h3>Planteamiento integral del problema</h3>
+        <p class="req-pide">Problema, dataset, variante propia, alcance, clases seleccionadas y propósito, definidos con total claridad.</p>
+        <p class="req-hecho"><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span><span class="solo-lector">Cumplido: </span>Catálogo asistido de un archivo audiovisual, KPIs fijados antes de entrenar, la variante frente a las opciones de la pauta, el alcance y las 64 clases.</span></p>
       </a>
       <a class="req con-peso" href="#preparacion">
         <span class="req-il"><span>Criterio 2</span><span aria-hidden="true">→</span></span>
         <span class="req-peso">15 %</span>
-        <h3>Preparación de datos y trazabilidad</h3>
-        <p class="req-pide">Fuentes, EDA, transformaciones y registro de decisiones.</p>
-        <p class="req-hecho"><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span><span class="solo-lector">Cumplido: </span>Partición con semilla 42 antes de leer píxeles; cada decisión del EDA, justificada; anexo con fechas y commits.</span></p>
+        <h3>Preparación y trazabilidad de datos</h3>
+        <p class="req-pide">Datos preparados, divididos y documentados, con semilla, particiones, transformaciones y criterios explícitos.</p>
+        <p class="req-hecho"><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span><span class="solo-lector">Cumplido: </span>Semilla 42; partición 70/20/10 antes de leer píxeles; cada transformación con su comprobación; anexo con fechas y commits.</span></p>
       </a>
       <a class="req con-peso" href="#modelos">
         <span class="req-il"><span>Criterio 3</span><span aria-hidden="true">→</span></span>
         <span class="req-peso">20 %</span>
-        <h3>Desarrollo de modelos</h3>
-        <p class="req-pide">Modelo base y mejorado, arquitectura e hiperparámetros.</p>
-        <p class="req-hecho"><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span><span class="solo-lector">Cumplido: </span>MLP y CNN con el mismo pipeline; base frente a mejorado en las dos; 80 configuraciones.</span></p>
+        <h3>Implementación de modelos</h3>
+        <p class="req-pide">Al menos dos enfoques (modelo base y mejorado) justificados, con código funcional y coherente.</p>
+        <p class="req-hecho"><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span><span class="solo-lector">Cumplido: </span>MLP y CNN, base y mejorado en las dos, con el mismo pipeline; notebooks ejecutados sin errores.</span></p>
       </a>
       <a class="req con-peso" href="#evaluacion">
         <span class="req-il"><span>Criterio 4</span><span aria-hidden="true">→</span></span>
         <span class="req-peso">20 %</span>
-        <h3>Validación y comparación</h3>
-        <p class="req-pide">Métricas apropiadas, matriz de confusión, curvas y análisis de errores.</p>
-        <p class="req-hecho"><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span><span class="solo-lector">Cumplido: </span>Test usado una vez, ROC-AUC, matriz de confusión, errores confiados, Grad-CAM y SHAP; MLP frente a CNN.</span></p>
+        <h3>Validación, métricas y análisis comparativo</h3>
+        <p class="req-pide">Métricas pertinentes, matriz de confusión, curvas, análisis de errores y una comparación sólida entre modelos.</p>
+        <p class="req-hecho"><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span><span class="solo-lector">Cumplido: </span>Test usado una vez, ROC-AUC, matrices de confusión, curvas de aprendizaje y ROC, errores confiados, Grad-CAM y SHAP; MLP frente a CNN.</span></p>
       </a>
       <a class="req con-peso" href="#regularizacion">
         <span class="req-il"><span>Criterio 5</span><span aria-hidden="true">→</span></span>
         <span class="req-peso">15 %</span>
-        <h3>Regularización y generalización</h3>
-        <p class="req-pide">Técnicas aplicadas, su efecto y evidencia de generalización.</p>
-        <p class="req-hecho"><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span><span class="solo-lector">Cumplido: </span>Seis técnicas medidas con y sin ellas; brecha de 0,033; validación y test coinciden; sesgos por subgrupo.</span></p>
+        <h3>Regularización, mejora y generalización</h3>
+        <p class="req-pide">Mejoras pertinentes, su impacto en la generalización y las limitaciones del modelo final.</p>
+        <p class="req-hecho"><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span><span class="solo-lector">Cumplido: </span>Seis técnicas medidas con y sin ellas; brecha de 0,033; validación y test coinciden; limitaciones medidas.</span></p>
       </a>
       <a class="req con-peso" href="#preguntas">
         <span class="req-il"><span>Criterio 6</span><span aria-hidden="true">→</span></span>
         <span class="req-peso">15 %</span>
-        <h3>Informe y defensa</h3>
-        <p class="req-pide">Informe técnico reproducible y defensa individual de 10 minutos.</p>
-        <p class="req-hecho"><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span><span class="solo-lector">Cumplido: </span>Informe de 12 páginas en Markdown y PDF, esta presentación y las preguntas preparadas.</span></p>
+        <h3>Informe, presentación y defensa técnica</h3>
+        <p class="req-pide">Informe impecable, notebook ejecutable, evidencia clara de funcionamiento y defensa con dominio individual.</p>
+        <p class="req-hecho"><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><span><span class="solo-lector">Cumplido: </span>Informe en Markdown con las 10 secciones de la pauta, notebooks con salidas, prototipo probado y las 8 preguntas orientadoras preparadas.</span></p>
       </a>
     </div>
     <div class="bloque">
       <h3>Entregables</h3>
       <ul class="checklist">
-      <li><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><div><b>Informe técnico en Markdown y PDF</b><span><code>docs/Informe_EFT.md</code>, 12 páginas A4, con CRISP-DM y anexo de trazabilidad</span></div></li>
-      <li><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><div><b>Notebooks ejecutados sin errores</b><span><code>CNN/</code> y <code>PMC/notebooks/</code>, con salidas y la celda «Metodología CRISP-DM»</span></div></li>
-      <li><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><div><b>Prototipo funcional con evidencia</b><span><code>notebooks/Identificar_personaje.ipynb</code>, ejecutado con los modelos reales</span></div></li>
-      <li><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><div><b>Modelos y datos publicados</b><span>Release <code>modelos-v1</code>, Kaggle Models y el dataset en Kaggle</span></div></li>
-      <li><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><div><b>Presentación con CRISP-DM</b><span>Este archivo, con el modo «Presentar» para la defensa</span></div></li>
-      <li><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><div><b>Código reproducible y probado</b><span><code>pipeline_comun/</code>, semilla 42 y 125 pruebas automáticas</span></div></li>
+      <li><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><div><b>Notebook ejecutable con el desarrollo completo</b><span><code>CNN/</code> y <code>PMC/notebooks/</code>, ejecutados de principio a fin, con la celda «Metodología CRISP-DM»</span></div></li>
+      <li><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><div><b>Informe técnico en Markdown</b><span><code>docs/Informe_EFT.md</code>, con las 10 secciones mínimas de la pauta (y su PDF)</span></div></li>
+      <li><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><div><b>Presentación oral</b><span>Este archivo, con las fases de CRISP-DM y el modo «Presentar»</span></div></li>
+      <li><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><div><b>Evidencia de funcionamiento</b><span>Predicciones sobre imágenes de test en <code>notebooks/Identificar_personaje.ipynb</code>, ejecutado con los modelos reales</span></div></li>
+      <li><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><div><b>Anexo de trazabilidad</b><span>Anexo A del informe: decisiones, pruebas y cambios con fecha y commit</span></div></li>
+      <li><svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/><path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg><div><b>Datos y carpeta reproducibles</b><span>Dataset en Kaggle, modelos en el Release <code>modelos-v1</code>, carpetas <code>notebooks/</code>, <code>models_gpu/</code> e <code>images/</code> y el README</span></div></li>
       </ul>
     </div>
   </section>
@@ -751,7 +751,7 @@ body.presentando .controles { display: flex; }
 
   <section id="negocio" class="hoja" aria-labelledby="t-negocio" data-diapositiva>
     <div class="cab">
-      <p class="ojo">Fase 1 · Comprensión del negocio · Planteamiento 15 %</p>
+      <p class="ojo">Fase 1 · Comprensión del negocio · Planteamiento integral del problema 15 %</p>
       <h2 id="t-negocio">El modelo propone y una persona valida</h2>
       <p class="bajada">Un archivo audiovisual crece más rápido de lo que un equipo puede catalogarlo. El trabajo pasa de <em>etiquetar</em> a <em>revisar</em>: el sistema tiene que saber cuándo su respuesta se acepta sola.</p>
     </div>
@@ -771,6 +771,7 @@ body.presentando .controles { display: flex; }
         </ul>
       </div>
     </div>
+    <p class="final-veredicto"><b>Propósito y alcance.</b> Asistir la catalogación: el sistema clasifica la imagen completa en uno de 64 personajes (etiqueta única, conjunto cerrado) y dice cuánto confiar en la respuesta. Quedan fuera las fotos de personas reales, los personajes que no están entre los 64 —siempre responde uno, por eso el nivel de confianza— y nombrar a varios personajes de una imagen, que hace <code>detectar_cajas.py</code>.</p>
     <div class="bloque">
       <h3>KPIs fijados antes de entrenar</h3>
       <div class="desliza">
@@ -791,9 +792,9 @@ body.presentando .controles { display: flex; }
 
   <section id="datos" class="hoja" aria-labelledby="t-datos" data-diapositiva>
     <div class="cab">
-      <p class="ojo">Fase 2 · Comprensión de los datos · Preparación y trazabilidad 15 %</p>
+      <p class="ojo">Fase 2 · Comprensión de los datos · Planteamiento integral del problema 15 %</p>
       <h2 id="t-datos">La fuente de Kaggle, ampliada a 64 personajes con fotogramas de episodio</h2>
-      <p class="bajada">Se eligió el dataset de Los Simpson (<code>alfaro96</code>), autorizado por la asignatura, porque un catálogo real incluye a los secundarios y a los que se parecen, la prueba más exigente para comparar arquitecturas. Está publicado en Kaggle como <code>diegopyll/los-simpsons-dataset</code>.</p>
+      <p class="bajada">Uno de los cuatro datasets de la pauta (<code>alfaro96</code>: 42 personajes y unas 20.000 imágenes). Se eligió porque es el que trabajamos desde la EP1, tiene un caso de negocio concreto y sus personajes, con el mismo trazo y paleta, ponen a prueba la diferencia entre MLP y CNN. La versión ampliada está en Kaggle como <code>diegopyll/los-simpsons-dataset</code>.</p>
     </div>
     <dl class="datos-clave">
       <div><dt>imágenes originales</dt><dd>56.268</dd></div>
@@ -814,6 +815,7 @@ body.presentando .controles { display: flex; }
               <tr><td>Mayor dificultad</td><td class="tenue-txt">Una alterada por cada cuarto de las originales, y 34.106 fotogramas de episodio</td></tr>
               <tr><td>Clases parecidas</td><td class="tenue-txt">Familia Simpson, Patty y Selma, Rod y Todd, Lenny y Carl</td></tr>
               <tr><td>Otro preprocesamiento</td><td class="tenue-txt">Descriptores de color en el MLP, la imagen en la CNN y una prueba en grises (R1)</td></tr>
+              <tr><td>Clasificación o dataset reducidos</td><td class="tenue-txt">No se aplican: un catálogo real necesita a todos los personajes, así que se amplió</td></tr>
             </tbody>
           </table>
         </div>
@@ -834,11 +836,15 @@ body.presentando .controles { display: flex; }
         </div>
       </div>
     </div>
+    <details open>
+      <summary>Clases seleccionadas: los 64 personajes</summary>
+      <p class="nota">Abraham Simpson · Agnes Skinner · Apu Nahasapeemapetilon · Barney Gumble · Bart Simpson · Capitán McCallister · Carl Carlson · Charles Montgomery Burns · Jefe Wiggum · Cletus Spuckler · Comic Book Guy · Disco Stu · Dolph Starbeam · Dr. Hibbert · Dr. Nick Riviera · Edna Krabappel · Fat Tony · Gary Chalmers · Gil · Willie · Helen Lovejoy · Herb Powell · Homero Simpson · Jasper Beardly · Jimbo Jones · Juez Snyder · Kang y Kodos · Kearney Zzyzwicz · Kent Brockman · Kirk Van Houten · Krusty · Lenny Leonard · Lionel Hutz · Lisa Simpson · Lou · Louie · Maggie Simpson · Manjula · Marge Simpson · Martin Prince · Maude Flanders · Alcalde Quimby · Milhouse Van Houten · Miss Hoover · Moe Szyslak · Mona Simpson · Ned Flanders · Nelson Muntz · Otto Mann · Patty Bouvier · Director Skinner · Profesor Frink · Rainier Wolfcastle · Ralph Wiggum · Reverendo Lovejoy · Rico Texano · Rod Flanders · Selma Bouvier · Sideshow Bob · Sideshow Mel · Snake · Todd Flanders · Troy McClure · Waylon Smithers.</p>
+    </details>
   </section>
 
   <section id="preparacion" class="hoja" aria-labelledby="t-preparacion" data-diapositiva>
     <div class="cab">
-      <p class="ojo">Fase 3 · Preparación de los datos · Preparación y trazabilidad 15 %</p>
+      <p class="ojo">Fase 3 · Preparación de los datos · Preparación y trazabilidad de datos 15 %</p>
       <h2 id="t-preparacion">La partición va antes que los píxeles, y cada decisión queda registrada</h2>
     </div>
     <figure class="particion">
@@ -879,7 +885,7 @@ body.presentando .controles { display: flex; }
 
   <section id="modelos" class="hoja" aria-labelledby="t-modelos" data-diapositiva>
     <div class="cab">
-      <p class="ojo">Fase 4 · Modelado · Desarrollo de modelos 20 %</p>
+      <p class="ojo">Fase 4 · Modelado · Implementación de modelos 20 %</p>
       <h2 id="t-modelos">Modelo base y mejorado en las dos redes; solo cambia el modelo</h2>
       <p class="bajada">El MLP recibe descriptores de color calculados a mano; la CNN recibe la imagen y aprende sus propios filtros. Se muestran las configuraciones finales.</p>
     </div>
@@ -944,7 +950,7 @@ body.presentando .controles { display: flex; }
 
   <section id="regularizacion" class="hoja" aria-labelledby="t-regularizacion" data-diapositiva>
     <div class="cab">
-      <p class="ojo">Fase 4 · Regularización · Regularización y generalización 15 %</p>
+      <p class="ojo">Fase 4 · Regularización · Regularización, mejora y generalización 15 %</p>
       <h2 id="t-regularizacion">¿Qué técnica fue más efectiva? El aumento de datos en línea: +3,8 puntos y brecha de 0,033</h2>
       <p class="bajada">Cada técnica se midió frente al modelo base cambiando solo ese factor, con el mismo presupuesto. Cada barra es el F1 macro de validación que aporta la técnica; es positiva si ayuda.</p>
     </div>
@@ -994,7 +1000,7 @@ body.presentando .controles { display: flex; }
 
   <section id="optimizacion" class="hoja" aria-labelledby="t-optimizacion" data-diapositiva>
     <div class="cab">
-      <p class="ojo">Fase 4 · Optimización · Desarrollo de modelos 20 %</p>
+      <p class="ojo">Fase 4 · Optimización · Implementación de modelos 20 %</p>
       <h2 id="t-optimizacion">80 configuraciones entrenadas y una elección por F1 macro de validación</h2>
       <p class="bajada">Primero un factor a la vez alrededor del modelo base, para atribuir cada diferencia a una causa. Después, una búsqueda sobre los factores que interactúan. Todas con el mismo presupuesto.</p>
     </div>
@@ -1041,7 +1047,7 @@ body.presentando .controles { display: flex; }
 
   <section id="evaluacion" class="hoja" aria-labelledby="t-evaluacion" data-diapositiva>
     <div class="cab">
-      <p class="ojo">Fase 5 · Evaluación · Validación y comparación 20 %</p>
+      <p class="ojo">Fase 5 · Evaluación · Validación, métricas y análisis comparativo 20 %</p>
       <h2 id="t-evaluacion">La CNN acierta 22 puntos más, y su ROC-AUC macro es 0,987</h2>
       <p class="bajada">El test son 7.067 imágenes que ninguna red vio al entrenar ni al elegir su configuración. Una predicción acierta si nombra al personaje de la carpeta.</p>
     </div>
@@ -1104,7 +1110,7 @@ body.presentando .controles { display: flex; }
 
   <section id="errores" class="hoja" aria-labelledby="t-errores" data-diapositiva>
     <div class="cab">
-      <p class="ojo">Fase 5 · Errores y explicabilidad · Validación y comparación 20 %</p>
+      <p class="ojo">Fase 5 · Errores y explicabilidad · Validación, métricas y análisis comparativo 20 %</p>
       <h2 id="t-errores">Los errores nombran a alguien parecido o presente, y Grad-CAM muestra dónde mira</h2>
       <p class="bajada">La CNN se equivoca en el 22,5 % del test. La confianza separa aciertos (0,78 de media) de errores (0,42), y en los diez errores más confiados el personaje predicho sí aparece en la imagen.</p>
     </div>
@@ -1176,7 +1182,7 @@ body.presentando .controles { display: flex; }
 
   <section id="generalizacion" class="hoja" aria-labelledby="t-generalizacion" data-diapositiva>
     <div class="cab">
-      <p class="ojo">Fase 5 · Generalización y sesgos · Regularización y generalización 15 %</p>
+      <p class="ojo">Fase 5 · Generalización y sesgos · Regularización, mejora y generalización 15 %</p>
       <h2 id="t-generalizacion">Generaliza, y la auditoría dice dónde no</h2>
     </div>
     <div class="dos">
@@ -1258,19 +1264,19 @@ body.presentando .controles { display: flex; }
 
   <section id="preguntas" class="hoja" aria-labelledby="t-preguntas" data-diapositiva>
     <div class="cab">
-      <p class="ojo">Defensa · Informe y defensa 15 %</p>
-      <h2 id="t-preguntas">Ocho preguntas, con la respuesta corta y la cifra que la respalda</h2>
-      <p class="bajada">Preparadas a partir de los seis criterios de la rúbrica, para la defensa individual y las preguntas cruzadas.</p>
+      <p class="ojo">Defensa · Informe, presentación y defensa técnica 15 %</p>
+      <h2 id="t-preguntas">Las ocho preguntas orientadoras de la pauta, con la respuesta corta y la cifra que la respalda</h2>
+      <p class="bajada">Son las de la pauta. Las preguntas son cruzadas: cualquier integrante puede recibir cualquiera, no solo las de la parte que expuso.</p>
     </div>
     <ol class="preguntas">
-      <li><h3>¿Qué problema de negocio resuelve y cómo se mide su valor?</h3><p>Catalogar un archivo audiovisual: el modelo propone y una persona valida. Los cinco KPIs se fijaron antes de entrenar y la CNN los cumple todos. <a href="#negocio">Ver hoja →</a></p><p class="respaldo"><b>71,6 %</b><span>del test catalogado sin revisión, con 90,4 % de acierto</span></p></li>
-      <li><h3>¿Por qué este dataset y cuál es la variante del grupo?</h3><p>La fuente de Kaggle ampliada a 64 personajes con fotogramas de episodio, semilla 42, imágenes alteradas y personajes parecidos. <a href="#datos">Ver hoja →</a></p><p class="respaldo"><b>56.268</b><span>originales, con un desbalance de 20,6 : 1</span></p></li>
-      <li><h3>¿Cómo se evitó filtrar información del test?</h3><p>La partición se hace antes de leer píxeles, cada variante va al conjunto de su original y el test se abre una sola vez. <a href="#preparacion">Ver hoja →</a></p><p class="respaldo"><b>0,752 → 0,755</b><span>F1 macro de la CNN, de validación a test</span></p></li>
-      <li><h3>¿Qué cambió entre el modelo base y el mejorado?</h3><p>En la CNN, solo el aumento de datos en línea. En el MLP, la entrada de solo color, una capa más y menos dropout. <a href="#modelos">Ver hoja →</a></p><p class="respaldo"><b>+3,8 · +10,5</b><span>puntos de F1 macro de validación (CNN · MLP)</span></p></li>
-      <li><h3>¿Qué técnica de regularización fue más efectiva?</h3><p>El aumento de datos en línea: mejora la validación y casi elimina la brecha. L2 no aportó en ninguna red. <a href="#regularizacion">Ver hoja →</a></p><p class="respaldo"><b>0,142 → 0,033</b><span>brecha entre entrenamiento y validación de la CNN</span></p></li>
-      <li><h3>¿Cómo se eligieron los hiperparámetros?</h3><p>Un factor a la vez para atribuir causas y después Random Search (CNN) o Grid Search (MLP), siempre por F1 macro de validación. <a href="#optimizacion">Ver hoja →</a></p><p class="respaldo"><b>80</b><span>configuraciones, todas con 60 épocas y paciencia 12</span></p></li>
-      <li><h3>¿Por qué la CNN y no el MLP?</h3><p>Aprende la forma y separa a la familia Simpson que el color confunde, con menos de la mitad de parámetros y catalogando 2,6 veces más rápido. <a href="#evaluacion">Ver hoja →</a></p><p class="respaldo"><b>+22,0</b><span>puntos de accuracy en test: 0,775 frente a 0,556</span></p></li>
-      <li><h3>¿Dónde falla y qué harían con más tiempo?</h3><p>En fotogramas de episodio y en personajes casi iguales. Con más tiempo: transfer learning, más épocas, limpieza de etiquetas y una caja por personaje. <a href="#limitaciones">Ver hoja →</a></p><p class="respaldo"><b>0,67 · 0,93</b><span>accuracy en fotogramas frente a Kaggle</span></p></li>
+      <li><h3>¿Por qué escogieron ese dataset?</h3><p>Es el que trabajamos desde la EP1, tiene un caso de negocio concreto (catalogar un archivo) y sus personajes comparten trazo y paleta: ponen a prueba la diferencia entre combinar colores (MLP) y aprender la forma (CNN). <a href="#datos">Ver hoja →</a></p><p class="respaldo"><b>64</b><span>personajes: la versión de Kaggle trae 42 y la ampliamos con fotogramas de episodio</span></p></li>
+      <li><h3>¿Qué variante propia del problema definieron?</h3><p>Los 64 personajes sin tope, semilla 42, imágenes alteradas y fotogramas para subir la dificultad, clases parecidas auditadas aparte y dos preprocesamientos: descriptores para el MLP e imagen para la CNN. <a href="#datos">Ver hoja →</a></p><p class="respaldo"><b>5 de 7</b><span>opciones de variante de la pauta aplicadas</span></p></li>
+      <li><h3>¿Qué preprocesamiento aplicaron y por qué?</h3><p>Partición antes de leer píxeles, para no filtrar el test; la imagen completa a 128 × 128 bilineal, porque los tamaños van de 28 a 2.700 px; descriptores de color para el MLP, que no ve vecindad; y pesos por clase por el desbalance. <a href="#preparacion">Ver hoja →</a></p><p class="respaldo"><b>20,6 : 1</b><span>desbalance que compensan los pesos por clase (0,55 a 2,48)</span></p></li>
+      <li><h3>¿Qué diferencias observaron entre el modelo base y el mejorado?</h3><p>En la CNN, solo el aumento de datos en línea: más F1 y casi sin brecha. En el MLP, la entrada de solo color, una capa más y menos dropout. <a href="#modelos">Ver hoja →</a></p><p class="respaldo"><b>+3,8 · +10,5</b><span>puntos de F1 macro de validación (CNN · MLP)</span></p></li>
+      <li><h3>¿Qué evidencias muestran que el modelo generaliza correctamente?</h3><p>El test se abrió una sola vez y repite la validación; la brecha es mínima; con imágenes alteradas apenas pierde y tiene pocos errores confiados. <a href="#generalizacion">Ver hoja →</a></p><p class="respaldo"><b>0,752 → 0,755</b><span>F1 macro de la CNN, de validación a test (brecha de 0,033)</span></p></li>
+      <li><h3>¿Qué errores cometió el modelo y cómo los interpretan?</h3><p>Confunde a personajes dibujados casi iguales y a los que salen juntos; sus errores más confiados nombran a alguien que sí está en la escena, y algunos son etiquetas mal puestas. Rinde menos en fotogramas de episodio. <a href="#errores">Ver hoja →</a></p><p class="respaldo"><b>42,2 %</b><span>de las imágenes de Selma predichas como Patty</span></p></li>
+      <li><h3>¿Qué técnica de regularización fue más efectiva?</h3><p>El aumento de datos en línea: mejora la validación y casi elimina la brecha. El dropout es imprescindible y L2 no aportó en ninguna red. <a href="#regularizacion">Ver hoja →</a></p><p class="respaldo"><b>0,142 → 0,033</b><span>brecha entre entrenamiento y validación de la CNN</span></p></li>
+      <li><h3>¿Qué cambiarían si tuvieran más tiempo o recursos?</h3><p>Transfer learning, más épocas (G4 seguía mejorando), una caja por personaje, limpieza de etiquetas, partición por episodio y varias semillas. <a href="#limitaciones">Ver hoja →</a></p><p class="respaldo"><b>0,67</b><span>accuracy en fotogramas de episodio: lo primero que mejoraríamos</span></p></li>
     </ol>
   </section>
 

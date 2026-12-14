@@ -10,8 +10,8 @@ confusión y la ficha del prototipo recomprimidas en JPEG, y un modo «Presentar
 Uso, desde la raíz del repositorio:
     .venv-gpu/Scripts/python.exe scripts/generar_presentacion_eft.py
 
-Las preguntas de la defensa están en PREGUNTAS: se dedujeron de los seis criterios de la rúbrica; si la pauta trae
-otras, basta con cambiarlas ahí y volver a generar.
+La rúbrica, los entregables y las 8 preguntas orientadoras (RUBRICA, ENTREGABLES y PREGUNTAS) son los de la pauta
+oficial, en `docs/EFT_TLY1102_Instrucciones y Pauta_Presentación_Estudiante.pdf`.
 """
 
 import base64
@@ -30,61 +30,78 @@ FIGURAS = RAIZ / "docs" / "figuras"
 OK = ('<svg class="icono-ok" viewBox="0 0 16 16" aria-hidden="true"><circle class="fondo" cx="8" cy="8" r="8"/>'
       '<path class="marca" d="M4.6 8.3l2.2 2.2 4.6-4.8"/></svg>')
 
-# Rúbrica del EFT: criterio, peso, qué pide, cómo se cumple y la hoja que lo muestra
+# Rúbrica oficial del EFT (docs/EFT_TLY1102_Instrucciones y Pauta_Presentación_Estudiante.pdf): criterio, peso,
+# lo que pide para «Muy buen desempeño», cómo se cumple y la hoja que lo muestra
 RUBRICA = [
-    ("Planteamiento del problema", "15 %", "Problema de negocio, objetivos y KPIs, con una metodología declarada.",
-     "Catálogo asistido de un archivo audiovisual, cinco KPIs fijados antes de entrenar y CRISP-DM.", "negocio"),
-    ("Preparación de datos y trazabilidad", "15 %", "Fuentes, EDA, transformaciones y registro de decisiones.",
-     "Partición con semilla 42 antes de leer píxeles; cada decisión del EDA, justificada; anexo con fechas y commits.",
-     "preparacion"),
-    ("Desarrollo de modelos", "20 %", "Modelo base y mejorado, arquitectura e hiperparámetros.",
-     "MLP y CNN con el mismo pipeline; base frente a mejorado en las dos; 80 configuraciones.", "modelos"),
-    ("Validación y comparación", "20 %", "Métricas apropiadas, matriz de confusión, curvas y análisis de errores.",
-     "Test usado una vez, ROC-AUC, matriz de confusión, errores confiados, Grad-CAM y SHAP; MLP frente a CNN.",
-     "evaluacion"),
-    ("Regularización y generalización", "15 %", "Técnicas aplicadas, su efecto y evidencia de generalización.",
-     "Seis técnicas medidas con y sin ellas; brecha de 0,033; validación y test coinciden; sesgos por subgrupo.",
+    ("Planteamiento integral del problema", "15 %",
+     "Problema, dataset, variante propia, alcance, clases seleccionadas y propósito, definidos con total claridad.",
+     "Catálogo asistido de un archivo audiovisual, KPIs fijados antes de entrenar, la variante frente a las opciones "
+     "de la pauta, el alcance y las 64 clases.", "negocio"),
+    ("Preparación y trazabilidad de datos", "15 %",
+     "Datos preparados, divididos y documentados, con semilla, particiones, transformaciones y criterios explícitos.",
+     "Semilla 42; partición 70/20/10 antes de leer píxeles; cada transformación con su comprobación; anexo con "
+     "fechas y commits.", "preparacion"),
+    ("Implementación de modelos", "20 %",
+     "Al menos dos enfoques (modelo base y mejorado) justificados, con código funcional y coherente.",
+     "MLP y CNN, base y mejorado en las dos, con el mismo pipeline; notebooks ejecutados sin errores.", "modelos"),
+    ("Validación, métricas y análisis comparativo", "20 %",
+     "Métricas pertinentes, matriz de confusión, curvas, análisis de errores y una comparación sólida entre modelos.",
+     "Test usado una vez, ROC-AUC, matrices de confusión, curvas de aprendizaje y ROC, errores confiados, Grad-CAM y "
+     "SHAP; MLP frente a CNN.", "evaluacion"),
+    ("Regularización, mejora y generalización", "15 %",
+     "Mejoras pertinentes, su impacto en la generalización y las limitaciones del modelo final.",
+     "Seis técnicas medidas con y sin ellas; brecha de 0,033; validación y test coinciden; limitaciones medidas.",
      "regularizacion"),
-    ("Informe y defensa", "15 %", "Informe técnico reproducible y defensa individual de 10 minutos.",
-     "Informe de 12 páginas en Markdown y PDF, esta presentación y las preguntas preparadas.", "preguntas"),
+    ("Informe, presentación y defensa técnica", "15 %",
+     "Informe impecable, notebook ejecutable, evidencia clara de funcionamiento y defensa con dominio individual.",
+     "Informe en Markdown con las 10 secciones de la pauta, notebooks con salidas, prototipo probado y las 8 "
+     "preguntas orientadoras preparadas.", "preguntas"),
 ]
 
+# Entregables de la pauta: qué piden y dónde están
 ENTREGABLES = [
-    ("Informe técnico en Markdown y PDF", "<code>docs/Informe_EFT.md</code>, 12 páginas A4, con CRISP-DM y anexo de trazabilidad"),
-    ("Notebooks ejecutados sin errores", "<code>CNN/</code> y <code>PMC/notebooks/</code>, con salidas y la celda «Metodología CRISP-DM»"),
-    ("Prototipo funcional con evidencia", "<code>notebooks/Identificar_personaje.ipynb</code>, ejecutado con los modelos reales"),
-    ("Modelos y datos publicados", "Release <code>modelos-v1</code>, Kaggle Models y el dataset en Kaggle"),
-    ("Presentación con CRISP-DM", "Este archivo, con el modo «Presentar» para la defensa"),
-    ("Código reproducible y probado", "<code>pipeline_comun/</code>, semilla 42 y 125 pruebas automáticas"),
+    ("Notebook ejecutable con el desarrollo completo",
+     "<code>CNN/</code> y <code>PMC/notebooks/</code>, ejecutados de principio a fin, con la celda «Metodología CRISP-DM»"),
+    ("Informe técnico en Markdown", "<code>docs/Informe_EFT.md</code>, con las 10 secciones mínimas de la pauta (y su PDF)"),
+    ("Presentación oral", "Este archivo, con las fases de CRISP-DM y el modo «Presentar»"),
+    ("Evidencia de funcionamiento", "Predicciones sobre imágenes de test en <code>notebooks/Identificar_personaje.ipynb</code>, ejecutado con los modelos reales"),
+    ("Anexo de trazabilidad", "Anexo A del informe: decisiones, pruebas y cambios con fecha y commit"),
+    ("Datos y carpeta reproducibles", "Dataset en Kaggle, modelos en el Release <code>modelos-v1</code>, carpetas <code>notebooks/</code>, <code>models_gpu/</code> e <code>images/</code> y el README"),
 ]
 
-# Preguntas probables de la defensa, deducidas de la rúbrica: pregunta, respuesta corta, cifra, qué es la cifra, hoja
+# Las 8 preguntas orientadoras de la pauta: pregunta, respuesta corta, cifra, qué es la cifra, hoja
 PREGUNTAS = [
-    ("¿Qué problema de negocio resuelve y cómo se mide su valor?",
-     "Catalogar un archivo audiovisual: el modelo propone y una persona valida. Los cinco KPIs se fijaron antes de "
-     "entrenar y la CNN los cumple todos.", "71,6 %", "del test catalogado sin revisión, con 90,4 % de acierto",
-     "negocio"),
-    ("¿Por qué este dataset y cuál es la variante del grupo?",
-     "La fuente de Kaggle ampliada a 64 personajes con fotogramas de episodio, semilla 42, imágenes alteradas y "
-     "personajes parecidos.", "56.268", "originales, con un desbalance de 20,6 : 1", "datos"),
-    ("¿Cómo se evitó filtrar información del test?",
-     "La partición se hace antes de leer píxeles, cada variante va al conjunto de su original y el test se abre una "
-     "sola vez.", "0,752 → 0,755", "F1 macro de la CNN, de validación a test", "preparacion"),
-    ("¿Qué cambió entre el modelo base y el mejorado?",
-     "En la CNN, solo el aumento de datos en línea. En el MLP, la entrada de solo color, una capa más y menos dropout.",
-     "+3,8 · +10,5", "puntos de F1 macro de validación (CNN · MLP)", "modelos"),
+    ("¿Por qué escogieron ese dataset?",
+     "Es el que trabajamos desde la EP1, tiene un caso de negocio concreto (catalogar un archivo) y sus personajes "
+     "comparten trazo y paleta: ponen a prueba la diferencia entre combinar colores (MLP) y aprender la forma (CNN).",
+     "64", "personajes: la versión de Kaggle trae 42 y la ampliamos con fotogramas de episodio", "datos"),
+    ("¿Qué variante propia del problema definieron?",
+     "Los 64 personajes sin tope, semilla 42, imágenes alteradas y fotogramas para subir la dificultad, clases "
+     "parecidas auditadas aparte y dos preprocesamientos: descriptores para el MLP e imagen para la CNN.",
+     "5 de 7", "opciones de variante de la pauta aplicadas", "datos"),
+    ("¿Qué preprocesamiento aplicaron y por qué?",
+     "Partición antes de leer píxeles, para no filtrar el test; la imagen completa a 128 × 128 bilineal, porque los "
+     "tamaños van de 28 a 2.700 px; descriptores de color para el MLP, que no ve vecindad; y pesos por clase por el "
+     "desbalance.", "20,6 : 1", "desbalance que compensan los pesos por clase (0,55 a 2,48)", "preparacion"),
+    ("¿Qué diferencias observaron entre el modelo base y el mejorado?",
+     "En la CNN, solo el aumento de datos en línea: más F1 y casi sin brecha. En el MLP, la entrada de solo color, una "
+     "capa más y menos dropout.", "+3,8 · +10,5", "puntos de F1 macro de validación (CNN · MLP)", "modelos"),
+    ("¿Qué evidencias muestran que el modelo generaliza correctamente?",
+     "El test se abrió una sola vez y repite la validación; la brecha es mínima; con imágenes alteradas apenas pierde "
+     "y tiene pocos errores confiados.", "0,752 → 0,755", "F1 macro de la CNN, de validación a test (brecha de 0,033)",
+     "generalizacion"),
+    ("¿Qué errores cometió el modelo y cómo los interpretan?",
+     "Confunde a personajes dibujados casi iguales y a los que salen juntos; sus errores más confiados nombran a "
+     "alguien que sí está en la escena, y algunos son etiquetas mal puestas. Rinde menos en fotogramas de episodio.",
+     "42,2 %", "de las imágenes de Selma predichas como Patty", "errores"),
     ("¿Qué técnica de regularización fue más efectiva?",
-     "El aumento de datos en línea: mejora la validación y casi elimina la brecha. L2 no aportó en ninguna red.",
-     "0,142 → 0,033", "brecha entre entrenamiento y validación de la CNN", "regularizacion"),
-    ("¿Cómo se eligieron los hiperparámetros?",
-     "Un factor a la vez para atribuir causas y después Random Search (CNN) o Grid Search (MLP), siempre por F1 macro "
-     "de validación.", "80", "configuraciones, todas con 60 épocas y paciencia 12", "optimizacion"),
-    ("¿Por qué la CNN y no el MLP?",
-     "Aprende la forma y separa a la familia Simpson que el color confunde, con menos de la mitad de parámetros y "
-     "catalogando 2,6 veces más rápido.", "+22,0", "puntos de accuracy en test: 0,775 frente a 0,556", "evaluacion"),
-    ("¿Dónde falla y qué harían con más tiempo?",
-     "En fotogramas de episodio y en personajes casi iguales. Con más tiempo: transfer learning, más épocas, limpieza "
-     "de etiquetas y una caja por personaje.", "0,67 · 0,93", "accuracy en fotogramas frente a Kaggle", "limitaciones"),
+     "El aumento de datos en línea: mejora la validación y casi elimina la brecha. El dropout es imprescindible y L2 "
+     "no aportó en ninguna red.", "0,142 → 0,033", "brecha entre entrenamiento y validación de la CNN",
+     "regularizacion"),
+    ("¿Qué cambiarían si tuvieran más tiempo o recursos?",
+     "Transfer learning, más épocas (G4 seguía mejorando), una caja por personaje, limpieza de etiquetas, partición "
+     "por episodio y varias semillas.", "0,67", "accuracy en fotogramas de episodio: lo primero que mejoraríamos",
+     "limitaciones"),
 ]
 
 # Ciclo CRISP-DM: fase, hoja, dos líneas de lo que se hizo y ángulo en el anillo
@@ -397,7 +414,7 @@ def main():
     head = ep3[:unico(ep3, "</style>")]
     head = reemplazar(head, "<title>EP3 Los Simpson</title>", "<title>EFT Los Simpson: del modelo al prototipo</title>")
     head = re.sub(r'<meta name="description" content="[^"]*">',
-                  '<meta name="description" content="Defensa del Examen Final Transversal: CRISP-DM, datos, modelos, '
+                  '<meta name="description" content="Defensa de la Evaluación Final Transversal: CRISP-DM, datos, modelos, '
                   'regularización, evaluación y el prototipo que identifica a 64 personajes de Los Simpson con su nivel '
                   'de confianza.">', head)
     head += CSS_EFT + "</style>\n</head>\n<body>\n"
@@ -426,7 +443,7 @@ def main():
     # 1. Portada y veredicto
     portada = f"""<header class="cielo" id="portada" data-diapositiva>
   <div class="marco">
-    <p class="ojo-portada">Examen Final Transversal · TLY1102 Técnicas Avanzadas de Machine Learning · ponderación 40 %</p>
+    <p class="ojo-portada">Evaluación Final Transversal · TLY1102 Técnicas Avanzadas de Machine Learning · ponderación 40 %</p>
     <h1 class="logo">MLP frente a CNN</h1>
     <p class="sub-portada">Del dataset al prototipo: una red que identifica a 64 personajes de Los Simpson y dice cuánto confiar en su respuesta.</p>
     <ul class="equipo" aria-label="Integrantes">
@@ -458,9 +475,8 @@ def main():
     )
     lista = "\n".join(f"      <li>{OK}<div><b>{b}</b><span>{s}</span></div></li>" for b, s in ENTREGABLES)
     hojas.append(hoja("rubrica", cabecera(
-        "Rúbrica y entregables", "Seis criterios y seis entregables, cada uno con su evidencia", "t-rubrica",
-        "El EFT evalúa el proyecto completo y una defensa individual de 10 minutos con preguntas cruzadas. Cada "
-        "tarjeta lleva a la hoja que lo muestra.")
+        "Rúbrica y entregables", "Los seis criterios de la rúbrica y los entregables de la pauta, cada uno con su evidencia", "t-rubrica",
+        "Cada tarjeta resume lo que el criterio pide para «Muy buen desempeño» y lleva a la hoja que lo muestra. La presentación es de 10 minutos y la evaluación, individual, con preguntas cruzadas.")
         + f'    <div class="requisitos">\n{tarjetas}\n    </div>\n'
         + f'    <div class="bloque">\n      <h3>Entregables</h3>\n      <ul class="checklist">\n{lista}\n      </ul>\n    </div>\n'))
 
@@ -483,7 +499,7 @@ def main():
     kpis = entre(comparacion, '<div class="bloque">\n      <h3>KPIs fijados antes de entrenar</h3>',
                  '\n    <p class="final-veredicto">')
     hojas.append(hoja("negocio", cabecera(
-        "Fase 1 · Comprensión del negocio · Planteamiento 15 %",
+        "Fase 1 · Comprensión del negocio · Planteamiento integral del problema 15 %",
         "El modelo propone y una persona valida", "t-negocio",
         "Un archivo audiovisual crece más rápido de lo que un equipo puede catalogarlo. El trabajo pasa de "
         "<em>etiquetar</em> a <em>revisar</em>: el sistema tiene que saber cuándo su respuesta se acepta sola.")
@@ -503,6 +519,7 @@ def main():
         </ul>
       </div>
     </div>
+    <p class="final-veredicto"><b>Propósito y alcance.</b> Asistir la catalogación: el sistema clasifica la imagen completa en uno de 64 personajes (etiqueta única, conjunto cerrado) y dice cuánto confiar en la respuesta. Quedan fuera las fotos de personas reales, los personajes que no están entre los 64 —siempre responde uno, por eso el nivel de confianza— y nombrar a varios personajes de una imagen, que hace <code>detectar_cajas.py</code>.</p>
 """
         + "    " + kpis.strip() + "\n"
         + '    <p class="nota">El MLP también cumple los cinco, pero apenas: con su propio umbral de revisión solo '
@@ -513,11 +530,12 @@ def main():
     hallazgos = entre(datos, '<div class="bloque">\n        <h3>Qué mostró el análisis exploratorio y qué se decidió</h3>',
                       '\n      <div class="bloque">\n        <h3>Cambio de dataset')
     hojas.append(hoja("datos", cabecera(
-        "Fase 2 · Comprensión de los datos · Preparación y trazabilidad 15 %",
+        "Fase 2 · Comprensión de los datos · Planteamiento integral del problema 15 %",
         "La fuente de Kaggle, ampliada a 64 personajes con fotogramas de episodio", "t-datos",
-        "Se eligió el dataset de Los Simpson (<code>alfaro96</code>), autorizado por la asignatura, porque un catálogo "
-        "real incluye a los secundarios y a los que se parecen, la prueba más exigente para comparar arquitecturas. "
-        "Está publicado en Kaggle como <code>diegopyll/los-simpsons-dataset</code>.")
+        "Uno de los cuatro datasets de la pauta (<code>alfaro96</code>: 42 personajes y unas 20.000 imágenes). Se eligió "
+        "porque es el que trabajamos desde la EP1, tiene un caso de negocio concreto y sus personajes, con el mismo "
+        "trazo y paleta, ponen a prueba la diferencia entre MLP y CNN. La versión ampliada está en Kaggle como "
+        "<code>diegopyll/los-simpsons-dataset</code>.")
         + "    " + datos_clave + "\n"
         + """    <div class="dos">
       <div class="bloque">
@@ -531,16 +549,18 @@ def main():
               <tr><td>Mayor dificultad</td><td class="tenue-txt">Una alterada por cada cuarto de las originales, y 34.106 fotogramas de episodio</td></tr>
               <tr><td>Clases parecidas</td><td class="tenue-txt">Familia Simpson, Patty y Selma, Rod y Todd, Lenny y Carl</td></tr>
               <tr><td>Otro preprocesamiento</td><td class="tenue-txt">Descriptores de color en el MLP, la imagen en la CNN y una prueba en grises (R1)</td></tr>
+              <tr><td>Clasificación o dataset reducidos</td><td class="tenue-txt">No se aplican: un catálogo real necesita a todos los personajes, así que se amplió</td></tr>
             </tbody>
           </table>
         </div>
       </div>
-""" + "      " + hallazgos.strip() + "\n    </div>\n"))
+""" + "      " + hallazgos.strip() + "\n    </div>\n"
+        + '    <details open>\n      <summary>Clases seleccionadas: los 64 personajes</summary>\n      <p class="nota">Abraham Simpson · Agnes Skinner · Apu Nahasapeemapetilon · Barney Gumble · Bart Simpson · Capitán McCallister · Carl Carlson · Charles Montgomery Burns · Jefe Wiggum · Cletus Spuckler · Comic Book Guy · Disco Stu · Dolph Starbeam · Dr. Hibbert · Dr. Nick Riviera · Edna Krabappel · Fat Tony · Gary Chalmers · Gil · Willie · Helen Lovejoy · Herb Powell · Homero Simpson · Jasper Beardly · Jimbo Jones · Juez Snyder · Kang y Kodos · Kearney Zzyzwicz · Kent Brockman · Kirk Van Houten · Krusty · Lenny Leonard · Lionel Hutz · Lisa Simpson · Lou · Louie · Maggie Simpson · Manjula · Marge Simpson · Martin Prince · Maude Flanders · Alcalde Quimby · Milhouse Van Houten · Miss Hoover · Moe Szyslak · Mona Simpson · Ned Flanders · Nelson Muntz · Otto Mann · Patty Bouvier · Director Skinner · Profesor Frink · Rainier Wolfcastle · Ralph Wiggum · Reverendo Lovejoy · Rico Texano · Rod Flanders · Selma Bouvier · Sideshow Bob · Sideshow Mel · Snake · Todd Flanders · Troy McClure · Waylon Smithers.</p>\n    </details>\n'))
 
     # 6. Preparación y trazabilidad
     particion = entre(datos, '<figure class="particion">', "</figure>", incluir_fin=True)
     hojas.append(hoja("preparacion", cabecera(
-        "Fase 3 · Preparación de los datos · Preparación y trazabilidad 15 %",
+        "Fase 3 · Preparación de los datos · Preparación y trazabilidad de datos 15 %",
         "La partición va antes que los píxeles, y cada decisión queda registrada", "t-preparacion")
         + "    " + particion + "\n"
         + """    <ol class="flujo" aria-label="Transformaciones, en orden">
@@ -571,7 +591,7 @@ def main():
     # 7. Modelado: base frente a mejorado
     cuerpo_modelos = modelos[modelos.index("\n", modelos.index('<section id="modelos"')) + 1:modelos.rindex("</section>")]
     cuerpo_modelos = reemplazar(cuerpo_modelos, '<p class="ojo">Dos arquitecturas en condiciones comparables</p>',
-                                '<p class="ojo">Fase 4 · Modelado · Desarrollo de modelos 20 %</p>')
+                                '<p class="ojo">Fase 4 · Modelado · Implementación de modelos 20 %</p>')
     cuerpo_modelos = reemplazar(cuerpo_modelos, "El proceso es el mismo y solo cambia el modelo",
                                 "Modelo base y mejorado en las dos redes; solo cambia el modelo")
     cuerpo_modelos = reemplazar(cuerpo_modelos, 'id="t-modelos"', 'id="t-modelos"')
@@ -593,19 +613,19 @@ def main():
     # 8. Regularización y 9. Optimización, tal cual con el ojo del EFT
     cuerpo = regularizacion[regularizacion.index("\n") + 1:regularizacion.rindex("</section>")]
     cuerpo = reemplazar(cuerpo, '<p class="ojo">Regularización · IL 3.1</p>',
-                        '<p class="ojo">Fase 4 · Regularización · Regularización y generalización 15 %</p>')
+                        '<p class="ojo">Fase 4 · Regularización · Regularización, mejora y generalización 15 %</p>')
     cuerpo = reemplazar(cuerpo, "Ayuda lo que da variedad a los datos, y L2 no aporta en ninguna red",
                         "¿Qué técnica fue más efectiva? El aumento de datos en línea: +3,8 puntos y brecha de 0,033")
     hojas.append(hoja("regularizacion", cuerpo))
     cuerpo = optimizacion[optimizacion.index("\n") + 1:optimizacion.rindex("</section>")]
     cuerpo = reemplazar(cuerpo, '<p class="ojo">Optimización · IL 3.1</p>',
-                        '<p class="ojo">Fase 4 · Optimización · Desarrollo de modelos 20 %</p>')
+                        '<p class="ojo">Fase 4 · Optimización · Implementación de modelos 20 %</p>')
     hojas.append(hoja("optimizacion", cuerpo))
 
     # 10. Evaluación: métricas, ROC y matriz de confusión
     cuerpo = evaluacion[evaluacion.index("\n") + 1:evaluacion.index('    <div class="grafico-cab">\n      <h3>F1 por personaje en test</h3>')]
     cuerpo = reemplazar(cuerpo, '<p class="ojo">Evaluación en test · se abre una sola vez, con el modelo elegido</p>',
-                        '<p class="ojo">Fase 5 · Evaluación · Validación y comparación 20 %</p>')
+                        '<p class="ojo">Fase 5 · Evaluación · Validación, métricas y análisis comparativo 20 %</p>')
     # Para la defensa bastan la tabla y las curvas ROC: se quita la explicación larga, que sigue en la EP3
     cuerpo = cuerpo.replace(entre(cuerpo, '        <ul class="puntos">\n          <li><b>Qué mide.</b>', "</ul>\n",
                                   incluir_fin=True), "")
@@ -635,7 +655,7 @@ def main():
     confusiones = confusiones[:confusiones.rindex('    <p class="nota">')]
     bloque_xai = xai[xai.index('    <div class="xai">'):xai.rindex("</section>")]
     hojas.append(hoja("errores", cabecera(
-        "Fase 5 · Errores y explicabilidad · Validación y comparación 20 %",
+        "Fase 5 · Errores y explicabilidad · Validación, métricas y análisis comparativo 20 %",
         "Los errores nombran a alguien parecido o presente, y Grad-CAM muestra dónde mira", "t-errores",
         "La CNN se equivoca en el 22,5 % del test. La confianza separa aciertos (0,78 de media) de errores (0,42), y "
         "en los diez errores más confiados el personaje predicho sí aparece en la imagen.")
@@ -646,7 +666,7 @@ def main():
     automatizacion = entre(sesgos, '      <div class="bloque">\n        <h3>Cuánto puede catalogar sola cada red</h3>',
                            '\n      <div class="bloque">\n        <h3>Implicancias éticas</h3>')
     hojas.append(hoja("generalizacion", cabecera(
-        "Fase 5 · Generalización y sesgos · Regularización y generalización 15 %",
+        "Fase 5 · Generalización y sesgos · Regularización, mejora y generalización 15 %",
         "Generaliza, y la auditoría dice dónde no", "t-generalizacion")
         + """    <div class="dos">
       <div class="bloque">
@@ -697,9 +717,9 @@ def main():
         f'<p class="respaldo"><b>{c}</b><span>{q}</span></p></li>'
         for p, r, c, q, d in PREGUNTAS)
     hojas.append(hoja("preguntas", cabecera(
-        "Defensa · Informe y defensa 15 %", "Ocho preguntas, con la respuesta corta y la cifra que la respalda",
-        "t-preguntas", "Preparadas a partir de los seis criterios de la rúbrica, para la defensa individual y las "
-        "preguntas cruzadas.")
+        "Defensa · Informe, presentación y defensa técnica 15 %", "Las ocho preguntas orientadoras de la pauta, con la respuesta corta y la cifra que la respalda",
+        "t-preguntas", "Son las de la pauta. Las preguntas son cruzadas: cualquier integrante puede recibir "
+        "cualquiera, no solo las de la parte que expuso.")
         + f'    <ol class="preguntas">\n{preguntas}\n    </ol>\n'))
 
     # 15. Limitaciones, recomendaciones y más tiempo
