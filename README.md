@@ -121,18 +121,21 @@ El script deja `cajas.csv` (una fila por caja, con el personaje, la confianza y 
 
 Usa los modelos de `CNN/models_gpu/newDataset/` y `PMC/models_gpu/newDataset/`, y las métricas por personaje y confusiones de test de `resultados/newDataset/GPU/` (`metricas_por_clase_test.csv` y `confusiones_test.csv`, tomadas de las salidas de cada notebook). Sus funciones viven en [scripts/newDataset/pipeline_comun/identificacion.py](scripts/newDataset/pipeline_comun/identificacion.py).
 
-**Los modelos, en cualquier equipo.** `models_gpu/` no se versiona, pero los modelos finales (los cuatro archivos de cada uno) están publicados en el [Release `modelos-v1`](https://github.com/ByFlopp/LosSimpsons_DeepLearning/releases/tag/modelos-v1) y en [Kaggle Models](https://www.kaggle.com/models/diegopyll/los-simpsons-clasificador) (instancias `cnn-g4` y `mlp-gs01`). [scripts/newDataset/preparar_prototipo.py](scripts/newDataset/preparar_prototipo.py) los deja en su carpeta. Con `--muestra`, baja además de Kaggle las originales de test que elegiría la galería con el dataset completo, sin descargar los 6,6 GB:
+**Los modelos, en cualquier equipo.** `models_gpu/` no se versiona, pero los modelos finales (los cuatro archivos de cada uno) están publicados en el [Release `modelos-v1`](https://github.com/ByFlopp/LosSimpsons_DeepLearning/releases/tag/modelos-v1) y en [Kaggle Models](https://www.kaggle.com/models/diegopyll/los-simpsons-clasificador) (instancias `cnn-g4` y `mlp-gs01`). [scripts/newDataset/preparar_prototipo.py](scripts/newDataset/preparar_prototipo.py) los deja en su carpeta.
+
+**Las imágenes de prueba, sin descargar el dataset.** [data/simpsons_muestra_test/](data/) trae las 12 originales de test que elige la galería con semilla 42, con la estructura `<personaje>/<archivo>`. Si no encuentra el dataset completo, el notebook las usa solo, sin configurar nada. Con `--muestra N`, el script baja otras de Kaggle a esa misma carpeta:
 
 ```powershell
 .\.venv-gpu\Scripts\python.exe scripts\newDataset\preparar_prototipo.py               # modelos, desde el Release
-.\.venv-gpu\Scripts\python.exe scripts\newDataset\preparar_prototipo.py --muestra 12  # y 12 originales de test (CLI de Kaggle)
-$env:SIMPSONS_DATASET = "$HOME\Desktop\simpsons_muestra_test"                          # para que el notebook las use
+.\.venv-gpu\Scripts\python.exe scripts\newDataset\preparar_prototipo.py --muestra 24  # más originales de test (CLI de Kaggle)
 ```
 
-**Evidencia de funcionamiento.** El notebook queda guardado con las salidas de su ejecución del 14-12-2026, con los modelos reales y esas 12 originales de test. La [ficha](docs/figuras/ficha_prototipo.png) muestra a Charles Montgomery Burns con un 80 % de confianza (nivel alta), y el MLP coincide. En la [galería](docs/figuras/galeria_prototipo.jpg), la CNN acierta 7 de 12 y el MLP 3; ocho son fotogramas de episodio, donde la CNN acierta el 67 % en test. Tres errores con confianza alta son confusiones ya medidas en test (Selma → Patty, Chalmers → Skinner y Louie → Fat Tony), y en los tres el personaje que nombra la CNN sí aparece en la imagen.
+**Evidencia de funcionamiento.** El notebook queda guardado con las salidas de su ejecución del 14-12-2026, con los modelos reales, sin configurar nada y con esas 12 originales de test.
+- **La [ficha](docs/figuras/ficha_prototipo.png):** Martin Prince, 85 % de confianza, nivel alto y estable ante todos los cambios pequeños. El Grad-CAM cae sobre su cara, aunque Skinner también está en la escena. El MLP coincide (84 %), pero lo deja en nivel medio, porque su umbral de revisión es 0,958.
+- **La [galería](docs/figuras/galeria_prototipo.jpg):** la CNN acierta 7 de 12 y el MLP 3; ocho son fotogramas de episodio, donde la CNN acierta el 67 % en test. Tres errores con confianza alta son confusiones ya medidas en test (Selma → Patty, Chalmers → Skinner y Louie → Fat Tony), y en los tres el personaje que nombra la CNN sí aparece en la imagen.
 
 <p align="center">
-  <img src="docs/figuras/ficha_prototipo.png" alt="Ficha del prototipo: Charles Montgomery Burns, 80 %, nivel de confianza alta" width="820">
+  <img src="docs/figuras/ficha_prototipo.png" alt="Ficha del prototipo: Martin Prince, 85 %, nivel de confianza alta, con el Grad-CAM sobre su cara" width="820">
 </p>
 
 ## Cómo funciona la comparativa
@@ -322,6 +325,7 @@ También puede correr en una EC2 con S3. Solo agrega originales: las variantes s
 │   ├── Identificar_personaje.ipynb # Prototipo: una imagen -> personaje, nivel de confianza, Grad-CAM y ficha
 │   ├── imagenes_prueba/            # Imágenes propias para el prototipo (ignoradas por Git)
 │   └── salidas/                    # Fichas y diagnósticos generados (ignorados por Git)
+├── data/simpsons_muestra_test/     # 12 originales de test para el prototipo; el dataset completo está en Kaggle
 ├── docs/
 │   ├── Informe_EFT.md              # Informe técnico del EFT (y su PDF de 12 páginas)
 │   ├── EFT_TLY1102_Instrucciones y Pauta_Presentación_Estudiante.pdf  # Pauta y rúbrica del EFT

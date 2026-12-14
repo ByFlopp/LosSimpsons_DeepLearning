@@ -324,9 +324,9 @@ del dataset.
 
 ![Ficha del prototipo](figuras/ficha_prototipo.png)
 
-*Figura 11. Ficha generada el 14-12-2026 con los modelos reales sobre una imagen de test: Charles Montgomery Burns al
-80 %, nivel alto, margen de 75,5 puntos, Grad-CAM concentrado en la cara (0,84) y predicción estable en todas las
-variantes. El MLP coincide.*
+*Figura 11. Ficha generada el 14-12-2026 con los modelos reales sobre la original de test que elige la semilla 42:
+Martin Prince al 85 %, nivel alto, margen de 81,7 puntos y estable en todas las variantes. El Grad-CAM se concentra en
+su cara (0,91), aunque Skinner también está en la escena. El MLP coincide (84 %), pero en nivel medio: su umbral es 0,958.*
 
 En la galería de 12 originales de test que elige el notebook con semilla 42, la CNN acierta 7 y el MLP 3; ocho son
 fotogramas de episodio. Tres de los errores con nivel alto son confusiones ya medidas (Selma → Patty, Chalmers →

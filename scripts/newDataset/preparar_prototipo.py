@@ -4,23 +4,22 @@
    a `CNN/models_gpu/newDataset/` y `PMC/models_gpu/newDataset/`. No pide cuenta: el repositorio es público. Los
    mismos archivos están en Kaggle Models (`diegopyll/los-simpsons-clasificador`). Si ya están, no los toca.
 2. **Muestra de test (opcional, `--muestra N`).** Descarga del dataset de Kaggle las N imágenes originales de test
-   que elegiría la galería del notebook con el dataset completo (semilla 42), con la estructura `<personaje>/<archivo>`.
+   que elegiría la galería del notebook con el dataset completo (semilla 42), con la estructura `<personaje>/<archivo>`,
+   en `data/simpsons_muestra_test/`, donde el notebook las encuentra solo. El repositorio ya trae las 12 primeras.
    Así el prototipo compara con la carpeta y el conjunto sin bajar los 6,6 GB. Necesita la CLI de Kaggle con sesión
    iniciada (`kaggle auth login`).
 
 Uso, desde la raíz del repositorio:
     .venv-gpu/Scripts/python.exe scripts/newDataset/preparar_prototipo.py
-    .venv-gpu/Scripts/python.exe scripts/newDataset/preparar_prototipo.py --muestra 12
+    .venv-gpu/Scripts/python.exe scripts/newDataset/preparar_prototipo.py --muestra 24
 
-Después, si se bajó la muestra, el notebook la usa con la variable de entorno `SIMPSONS_DATASET` apuntando a la
-carpeta que indica el script. Si Windows bloquea `kaggle.exe` («Una directiva de Control de aplicaciones bloqueó
+Si Windows bloquea `kaggle.exe` («Una directiva de Control de aplicaciones bloqueó
 este archivo»), `--kaggle-python` usa el intérprete que tiene instalado el paquete `kaggle` (en pipx,
 `%LOCALAPPDATA%/pipx/pipx/venvs/kaggle/Scripts/python.exe`).
 """
 
 import argparse
 import csv
-import os
 import shutil
 import subprocess
 import sys
@@ -34,6 +33,7 @@ REPOSITORIO = "ByFlopp/LosSimpsons_DeepLearning"
 ETIQUETA_RELEASE = "modelos-v1"
 DATASET_KAGGLE = "diegopyll/los-simpsons-dataset"
 MODELOS = {"CNN": "cnn_final", "PMC": "mlp_final"}
+MUESTRA = RAIZ / "data" / "simpsons_muestra_test"
 SUFIJOS = (".keras", ".json", "_entrada.py", "_particion.csv")
 
 
@@ -105,9 +105,9 @@ def descargar_muestra(n, destino, python_kaggle=None, semilla=42):
             anidado.replace(carpeta / archivo)
             (carpeta / personaje).rmdir()
         print(f"Descargado : {personaje}/{archivo}")
-    print(f"\nMuestra lista en {destino}. Para que el notebook la use:")
-    print(f'  PowerShell: $env:SIMPSONS_DATASET = "{destino}"')
-    print(f'  bash      : export SIMPSONS_DATASET="{destino}"')
+    print(f"\nMuestra lista en {destino}.")
+    if destino.resolve() != MUESTRA.resolve():
+        print(f'El notebook la usa con SIMPSONS_DATASET="{destino}" (en {MUESTRA} la encuentra solo).')
 
 
 def main():
@@ -118,8 +118,8 @@ def main():
     parser.add_argument("--muestra", type=int, default=0, help="cuántas originales de test bajar de Kaggle")
     parser.add_argument(
         "--destino", type=Path,
-        default=Path(os.environ.get("SIMPSONS_DATASET", Path.home() / "Desktop" / "simpsons_muestra_test")),
-        help="carpeta de la muestra (por defecto SIMPSONS_DATASET o ~/Desktop/simpsons_muestra_test)",
+        default=MUESTRA,
+        help="carpeta de la muestra (por defecto data/simpsons_muestra_test, donde el notebook la busca)",
     )
     parser.add_argument("--kaggle-python", type=Path, help="intérprete con el paquete kaggle, si kaggle.exe no corre")
     args = parser.parse_args()

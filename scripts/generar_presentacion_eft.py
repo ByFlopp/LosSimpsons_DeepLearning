@@ -705,8 +705,8 @@ def main():
       <div class="nivel baja"><h3>Baja: no es confiable</h3><p class="regla">confianza &lt; 0,25</p><p>Probablemente fuera de lo que conoce: el modelo siempre responde uno de los 64.</p></div>
     </div>
 """ + f"""    <figure>
-      <figcaption class="nota">Ficha generada el 14-12-2026 con los modelos reales sobre una original de test: Charles Montgomery Burns, 80 %, nivel alto; Grad-CAM sobre la cara y el MLP coincide. En la galería de 12 originales de test, la CNN acierta 7 y el MLP 3.</figcaption>
-      <div class="lamina"><img src="{ficha}" width="{ancho_f}" height="{alto_f}" loading="lazy" alt="Ficha del prototipo: imagen del Sr. Burns con borde verde, su Grad-CAM concentrado en la cara y las cinco candidatas, con Burns al 80 % sobre el umbral de 0,529."></div>
+      <figcaption class="nota">Ficha generada el 14-12-2026 con los modelos reales sobre la original de test que elige la semilla 42: Martin Prince, 85 %, nivel alto; el Grad-CAM cae en su cara aunque Skinner también está en la escena. El MLP coincide (84 %), pero en nivel medio, porque su umbral es 0,958. En la galería de 12 originales de test, la CNN acierta 7 y el MLP 3.</figcaption>
+      <div class="lamina"><img src="{ficha}" width="{ancho_f}" height="{alto_f}" loading="lazy" alt="Ficha del prototipo: Martin Prince junto al director Skinner, con borde verde; su Grad-CAM se concentra en la cara de Martin y las cinco candidatas lo dejan al 85 %, sobre el umbral de 0,529."></div>
     </figure>
     <p class="demo"><b>Demo en vivo (≈ 1 min).</b> Abrir <code>notebooks/Identificar_personaje.ipynb</code> con el kernel <code>.venv-gpu</code>, dejar una imagen en <code>notebooks/imagenes_prueba/</code> y ejecutar todo. En otro equipo, <code>scripts/newDataset/preparar_prototipo.py</code> baja los modelos del Release <code>modelos-v1</code> (o de Kaggle Models).</p>
 """))
