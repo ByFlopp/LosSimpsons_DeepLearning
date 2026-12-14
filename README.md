@@ -19,6 +19,8 @@ Este repositorio es una **comparativa entre dos redes neuronales** que identific
 | Presentación de resultados | [presentacion_resultados_PMC.html](PMC/presentacion_resultados_PMC.html) | [presentacion_resultados_CNN.html](CNN/presentacion_resultados_CNN.html) |
 | Informe técnico | [Informe de la EP3](PMC/docs/newDataset/Informe.md): el MLP optimizado y auditado; el [de la EP1](PMC/docs/oldDataset/Informe.md) usa el dataset anterior de 25 personajes | [Informe de la EP3](CNN/docs/newDataset/Informe.md): la CNN optimizada y auditada, y su comparación con el MLP |
 
+**Informe del EFT.** El informe técnico final, que integra las dos redes, la metodología CRISP-DM y el prototipo, está en [docs/Informe_EFT.md](docs/Informe_EFT.md), con su versión de 12 páginas en [PDF](docs/Informe_EFT.pdf). Lo exporta [scripts/exportar_informe.py](scripts/exportar_informe.py) con Edge o Chrome sin interfaz (necesita `markdown-it-py` y `pypdf`).
+
 Las presentaciones son archivos HTML de un solo archivo: descárgalos y ábrelos en el navegador (GitHub solo muestra su código). El botón **Presentar** muestra una diapositiva a la vez en pantalla completa. Las genera [scripts/newDataset/generar_presentacion.py](scripts/newDataset/generar_presentacion.py) desde el resumen JSON y las figuras de cada corrida.
 
 ## Metodología: CRISP-DM
@@ -287,7 +289,10 @@ También puede correr en una EC2 con S3. Solo agrega originales: las variantes s
 │   ├── Identificar_personaje.ipynb # Prototipo: una imagen -> personaje, nivel de confianza, Grad-CAM y ficha
 │   ├── imagenes_prueba/            # Imágenes propias para el prototipo (ignoradas por Git)
 │   └── salidas/                    # Fichas y diagnósticos generados (ignorados por Git)
-├── docs/figuras/                   # Figuras del EFT: ciclo CRISP-DM, matrices de confusión, ejemplos y ficha del prototipo
+├── docs/
+│   ├── Informe_EFT.md              # Informe técnico del EFT (y su PDF de 12 páginas)
+│   └── figuras/                    # Figuras del EFT: ciclo CRISP-DM, matrices de confusión, ejemplos y ficha del prototipo
+├── scripts/exportar_informe.py     # Exporta el informe a PDF A4 con Edge o Chrome sin interfaz
 ├── scripts/newDataset/
 │   ├── pipeline_comun/             # Funciones del pipeline, comunes al MLP y a la CNN
 │   ├── preparar_prototipo.py       # Baja los modelos finales (Release) y una muestra de test (Kaggle)
