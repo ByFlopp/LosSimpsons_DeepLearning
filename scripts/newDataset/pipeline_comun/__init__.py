@@ -17,6 +17,7 @@ vive aquí, una sola vez, y los dos notebooks lo importan. Cada módulo es una e
 | `comparacion`       | Comparación MLP–CNN desde los JSON y figuras del informe             |
 | `rendimiento`       | Entorno de ejecución, tiempos y uso de la GPU                        |
 | `prediccion`        | Clasificar una imagen cualquiera con el modelo final                 |
+| `identificacion`    | Personaje, nivel de confianza, Grad-CAM y ficha de una imagen        |
 
 Los notebooks agregan `scripts/newDataset` a `sys.path` y luego importan, por ejemplo,
 `from pipeline_comun.entrenamiento import entrenar`.
