@@ -21,6 +21,8 @@ Este repositorio es una **comparativa entre dos redes neuronales** que identific
 
 **Informe del EFT.** El informe técnico final, que integra las dos redes, la metodología CRISP-DM y el prototipo, está en [docs/Informe_EFT.md](docs/Informe_EFT.md), con su versión de 12 páginas en [PDF](docs/Informe_EFT.pdf). Lo exporta [scripts/exportar_informe.py](scripts/exportar_informe.py) con Edge o Chrome sin interfaz (necesita `markdown-it-py` y `pypdf`).
 
+**Presentación del EFT.** [presentacion_EFT.html](presentacion_EFT.html) tiene 16 diapositivas para la defensa de 10 minutos, ordenadas por las fases de CRISP-DM: rúbrica y entregables, el ciclo, negocio, datos, preparación, modelos, regularización, optimización, evaluación, errores y XAI, generalización y sesgos, el prototipo, ocho preguntas probables con su respuesta, limitaciones y conclusiones. El botón **Presentar** muestra una a la vez (← → para moverse, Esc para salir); `#presentar-5` abre directo en la quinta. La genera [scripts/generar_presentacion_eft.py](scripts/generar_presentacion_eft.py) a partir de la presentación de la EP3, que no cambia.
+
 Las presentaciones son archivos HTML de un solo archivo: descárgalos y ábrelos en el navegador (GitHub solo muestra su código). El botón **Presentar** muestra una diapositiva a la vez en pantalla completa. Las genera [scripts/newDataset/generar_presentacion.py](scripts/newDataset/generar_presentacion.py) desde el resumen JSON y las figuras de cada corrida.
 
 ## Metodología: CRISP-DM
@@ -293,6 +295,9 @@ También puede correr en una EC2 con S3. Solo agrega originales: las variantes s
 │   ├── Informe_EFT.md              # Informe técnico del EFT (y su PDF de 12 páginas)
 │   └── figuras/                    # Figuras del EFT: ciclo CRISP-DM, matrices de confusión, ejemplos y ficha del prototipo
 ├── scripts/exportar_informe.py     # Exporta el informe a PDF A4 con Edge o Chrome sin interfaz
+├── scripts/generar_presentacion_eft.py  # Genera presentacion_EFT.html desde la presentación de la EP3
+├── presentacion_EFT.html           # Presentación de la defensa del EFT (16 diapositivas, modo Presentar)
+├── presententacion_resultados_ep3.html  # Presentación de la EP3 (historial)
 ├── scripts/newDataset/
 │   ├── pipeline_comun/             # Funciones del pipeline, comunes al MLP y a la CNN
 │   ├── preparar_prototipo.py       # Baja los modelos finales (Release) y una muestra de test (Kaggle)
