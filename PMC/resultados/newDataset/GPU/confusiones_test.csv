@@ -1,0 +1,16 @@
+real,predicho,casos,porcentaje_clase_real
+selma_bouvier,patty_bouvier,43,33.6
+bart_simpson,lisa_simpson,42,16.8
+patty_bouvier,selma_bouvier,30,26.8
+chief_wiggum,lou,28,15.0
+lisa_simpson,bart_simpson,28,12.7
+lou,chief_wiggum,22,23.9
+charles_montgomery_burns,waylon_smithers,18,9.7
+homer_simpson,bart_simpson,18,4.3
+todd_flanders,rod_flanders,17,42.5
+jimbo_jones,dolph_starbeam,17,19.8
+louie,fat_tony,16,21.1
+gary_chalmers,principal_skinner,16,10.8
+lenny_leonard,carl_carlson,16,18.4
+principal_skinner,gary_chalmers,15,7.3
+abraham_grampa_simpson,homer_simpson,14,10.6

@@ -1,0 +1,16 @@
+real,predicho,casos,porcentaje_clase_real
+selma_bouvier,patty_bouvier,54,42.2
+chief_wiggum,lou,37,19.8
+charles_montgomery_burns,waylon_smithers,22,11.9
+lenny_leonard,carl_carlson,18,20.7
+patty_bouvier,selma_bouvier,18,16.1
+louie,fat_tony,17,22.4
+principal_skinner,gary_chalmers,13,6.3
+jimbo_jones,dolph_starbeam,13,15.1
+gary_chalmers,principal_skinner,12,8.1
+todd_flanders,rod_flanders,12,30.0
+rod_flanders,todd_flanders,12,16.0
+jimbo_jones,kearney_zzyzwicz,12,14.0
+apu_nahasapeemapetilon,manjula_nahasapeemapetilon,11,12.4
+fat_tony,louie,11,11.2
+ned_flanders,maude_flanders,11,5.0

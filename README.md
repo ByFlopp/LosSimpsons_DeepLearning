@@ -55,6 +55,18 @@ flowchart LR
 
 El script deja `cajas.csv` (una fila por caja, con el personaje, la confianza y las otras candidatas), cada imagen con sus cajas dibujadas y un `resumen.json` en `cajas_<modelo>/`, junto al modelo. Con `--dataset` toma por defecto solo imágenes de test, que el modelo no vio al entrenar, y deja una hoja de contacto por personaje. Como el modelo aprendió con fotogramas completos, nombra un recorte con menos seguridad que la imagen entera; el resumen informa en cuántas imágenes alguna caja nombra al personaje de la carpeta y en cuántas lo nombra la imagen completa.
 
+## Identificar a un personaje con su nivel de confianza
+
+[notebooks/Identificar_personaje.ipynb](notebooks/Identificar_personaje.ipynb) es el prototipo funcional: recibe una imagen (una ruta, un botón de subida o la carpeta `notebooks/imagenes_prueba/`; si no hay ninguna, toma una original de test al azar) y, sin entrenar nada, muestra:
+
+- el personaje que nombra la CNN final y sus cinco candidatas;
+- el **nivel de confianza** frente al umbral de revisión elegido en validación (0,529): *alta* (se acepta sola; en test, el 71,6 % de las imágenes y un 90,4 % de acierto), *media* (va a revisión humana) o *baja* (no es confiable);
+- la fiabilidad del personaje predicho en test (precision, recall y F1) y las confusiones conocidas en las que participa;
+- Grad-CAM de la primera y la segunda candidata, la estabilidad de la respuesta ante cambios pequeños y la segunda opinión del MLP;
+- una ficha PNG y un JSON con el diagnóstico en `notebooks/salidas/`, y una galería para varias imágenes a la vez.
+
+Usa los modelos de `CNN/models_gpu/newDataset/` y `PMC/models_gpu/newDataset/`, y las métricas por personaje y confusiones de test de `resultados/newDataset/GPU/` (`metricas_por_clase_test.csv` y `confusiones_test.csv`, tomadas de las salidas de cada notebook). Sus funciones viven en [scripts/newDataset/pipeline_comun/identificacion.py](scripts/newDataset/pipeline_comun/identificacion.py).
+
 ## Cómo funciona la comparativa
 
 Todo lo que no es el modelo se comparte: los datos, su preparación, el entrenamiento, la elección de la configuración y la evaluación. Cada corrida deja un JSON con las mismas claves en `resultados/newDataset/GPU/rendimiento_gpu_128x128.json`, así que las dos redes se comparan cifra a cifra.
@@ -238,6 +250,10 @@ También puede correr en una EC2 con S3. Solo agrega originales: las variantes s
 │   ├── docs/                       # Encargo de la EP3 e informe técnico, con sus figuras
 │   ├── presentacion_resultados_CNN.html  # Presentación de resultados de la CNN (23 diapositivas)
 │   └── README.md
+├── notebooks/
+│   ├── Identificar_personaje.ipynb # Prototipo: una imagen -> personaje, nivel de confianza, Grad-CAM y ficha
+│   ├── imagenes_prueba/            # Imágenes propias para el prototipo (ignoradas por Git)
+│   └── salidas/                    # Fichas y diagnósticos generados (ignorados por Git)
 ├── scripts/newDataset/
 │   ├── pipeline_comun/             # Funciones del pipeline, comunes al MLP y a la CNN
 │   ├── generar_presentacion.py     # Genera la presentación de cada red desde su corrida (presentacion/)

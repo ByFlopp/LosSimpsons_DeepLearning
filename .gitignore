@@ -76,3 +76,8 @@ inventario.npz
 __pycache__/
 # Entorno de la ampliación con Frinkiac (lo crea pnpm frinkiac)
 .venv-frinkiac/
+
+# Notebook de identificación: imágenes de prueba propias y fichas generadas en la presentación
+notebooks/imagenes_prueba/*
+!notebooks/imagenes_prueba/.gitkeep
+notebooks/salidas/
