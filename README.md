@@ -21,6 +21,25 @@ Este repositorio es una **comparativa entre dos redes neuronales** que identific
 
 Las presentaciones son archivos HTML de un solo archivo: descárgalos y ábrelos en el navegador (GitHub solo muestra su código). El botón **Presentar** muestra una diapositiva a la vez en pantalla completa. Las genera [scripts/newDataset/generar_presentacion.py](scripts/newDataset/generar_presentacion.py) desde el resumen JSON y las figuras de cada corrida.
 
+## Metodología: CRISP-DM
+
+El proyecto sigue CRISP-DM (*Cross-Industry Standard Process for Data Mining*): seis fases que se recorren en ciclo y a las que se vuelve cuando una fase posterior muestra algo que cambia una anterior. El pipeline compartido por las dos redes cubre las fases 2 a 5; CRISP-DM agrega el negocio antes y el despliegue después.
+
+<p align="center">
+  <img src="docs/figuras/crisp_dm.png" alt="Ciclo CRISP-DM del proyecto: las seis fases, qué se hizo en cada una y la iteración EP1, EP2, EP3 y EFT" width="900">
+</p>
+
+| Fase | Qué se hizo | Dónde está |
+|---|---|---|
+| 1. Comprensión del negocio | Un archivo audiovisual que hay que catalogar: el modelo propone el personaje y una persona valida. Cinco KPIs con umbral fijado antes de entrenar | §2 y §3 de los informes de la EP3 ([CNN](CNN/docs/newDataset/Informe.md), [MLP](PMC/docs/newDataset/Informe.md)) |
+| 2. Comprensión de los datos | El dataset de `alfaro96` ampliado: 64 personajes, 56.268 originales, desbalance de 20:1, imágenes de Kaggle y fotogramas de episodio, escenas compartidas | [datos.py](scripts/newDataset/pipeline_comun/datos.py), figura [eda_origen](CNN/docs/newDataset/figuras/eda_origen.png) |
+| 3. Preparación de los datos | Renombrado, imágenes alteradas y parecidas, partición 70/20/10 estratificada con semilla 42, redimensionado bilineal a 128 × 128, pesos por clase y, en el MLP, descriptores de color y textura | [generar_imagenes_alteradas.py](scripts/newDataset/generar_imagenes_alteradas.py), [preprocesamiento.py](scripts/newDataset/pipeline_comun/preprocesamiento.py) |
+| 4. Modelado | MLP base → GS01 (Grid Search de 36); CNN base → G4 (aumento de datos en línea), con un Random Search en dos etapas. Un factor a la vez, 80 configuraciones en total | Notebooks del [MLP](PMC/notebooks/LosSimpsons_GPU_4060M.ipynb) y de la [CNN](CNN/notebooks/LosSimpsons_GPU_4060M.ipynb), [experimentacion.py](scripts/newDataset/pipeline_comun/experimentacion.py) |
+| 5. Evaluación | Test usado una sola vez: matriz de confusión, ROC-AUC, calibración, umbral de revisión, sesgos por subgrupo, Grad-CAM y SHAP, comparación MLP–CNN | [evaluacion.py](scripts/newDataset/pipeline_comun/evaluacion.py), [auditoria.py](scripts/newDataset/pipeline_comun/auditoria.py), matrices de la [CNN](docs/figuras/matriz_confusion_cnn.png) y del [MLP](docs/figuras/matriz_confusion_mlp.png) |
+| 6. Despliegue | Modelos finales guardados y publicados (Release y Kaggle Models), prototipo con nivel de confianza, predicción de una imagen, cajas por personaje y dataset en Kaggle | [Identificar_personaje.ipynb](notebooks/Identificar_personaje.ipynb), [predecir_imagen.py](CNN/scripts/newDataset/predecir_imagen.py), [detectar_cajas.py](scripts/newDataset/detectar_cajas.py) |
+
+**El ciclo, recorrido cuatro veces.** EP1 (septiembre): un MLP sobre 25 personajes con la partición de Kaggle, que llegó a 0,517 de accuracy. EP2 (octubre): dataset propio de 64 personajes y primera CNN; la partición propia nació para poder auditar que una misma escena no cayera en entrenamiento y test. EP3 (noviembre): optimización y auditoría de las dos redes con el mismo presupuesto. EFT (diciembre): el umbral de revisión que eligió la auditoría pasa a ser el nivel de confianza del prototipo. Cada notebook tiene una celda «Metodología CRISP-DM» que enlaza cada fase con sus secciones; la figura la dibuja [figura_crisp_dm.py](scripts/newDataset/figura_crisp_dm.py).
+
 ## Primero el modelo, después las cajas
 
 El flujo tiene dos pasos separados, y el segundo no interviene en el primero:
@@ -268,10 +287,12 @@ También puede correr en una EC2 con S3. Solo agrega originales: las variantes s
 │   ├── Identificar_personaje.ipynb # Prototipo: una imagen -> personaje, nivel de confianza, Grad-CAM y ficha
 │   ├── imagenes_prueba/            # Imágenes propias para el prototipo (ignoradas por Git)
 │   └── salidas/                    # Fichas y diagnósticos generados (ignorados por Git)
-├── docs/figuras/                   # Figuras del EFT: ficha y galería del prototipo
+├── docs/figuras/                   # Figuras del EFT: ciclo CRISP-DM, matrices de confusión, ejemplos y ficha del prototipo
 ├── scripts/newDataset/
 │   ├── pipeline_comun/             # Funciones del pipeline, comunes al MLP y a la CNN
 │   ├── preparar_prototipo.py       # Baja los modelos finales (Release) y una muestra de test (Kaggle)
+│   ├── extraer_figuras.py          # Copia a docs/figuras/ figuras de las salidas guardadas de los notebooks
+│   ├── figura_crisp_dm.py          # Dibuja docs/figuras/crisp_dm.png
 │   ├── generar_presentacion.py     # Genera la presentación de cada red desde su corrida (presentacion/)
 │   ├── renombrar_imagenes.py       # Deja cada original como <personaje>_<número> (antes de generar)
 │   ├── generar_imagenes_alteradas.py  # Prepara el dataset nuevo: alteradas, parecidas y gemelas
